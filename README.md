@@ -238,7 +238,7 @@ Requires Node.js 18+ and npx.
 
 | Skill | Description | Status |
 |-------|-------------|--------|
-| pakistan-universities-ranking | 65 Pakistani universities — HEC categories (W1-W4/X), QS rankings, programs, city, sector. Offline. | Done |
+| pakistan-universities-ranking | 65 Pakistani universities — QS World University Rankings 2027 position (18 ranked), HEC categories (W1-W4/X), city, sector. Offline. | Done |
 
 ## Administrative Divisions
 

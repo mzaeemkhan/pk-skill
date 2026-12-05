@@ -32,6 +32,8 @@ jobs:
             const due = [
               { when: (m) => m === 7, skill: "pakistan-tax-calculator",
                 what: "Add the new fiscal year's income tax slabs from the Finance Act passed in June, make it the default year, and re-check withholding rates and the IT-export rate." },
+              { when: (m) => m === 7, skill: "pakistan-universities-ranking",
+                what: "QS publishes its World University Rankings each June. Update every Pakistani university's QS rank (exact or band, as QS shows it), the edition name and published date in scripts/universities.mjs, and re-check HEC categories." },
               { when: (m) => m === 5, skill: "qurbani-calculator",
                 what: "Update animal price ranges by city for this year's Eid ul Adha from recent market reporting; mark unverified ranges `estimate: true`." },
               { when: (m) => quarterly.includes(m), skill: "pakistan-sim-packages, pakistan-isps, fuel-prices",

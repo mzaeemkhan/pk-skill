@@ -3,6 +3,12 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
+## [2.0.8] - 2026-12-06
+
+### Changed
+- pakistan-universities-ranking: QS ranks updated from the 2024-25 cycle to the QS World University Rankings 2027 (June 2026). 18 Pakistani universities ranked; QAU (381) and NUST (384) lead. NED, FAST, GCU Lahore, Mehran UET and Habib dropped out; University of Lahore, Riphah, UMT and Islamia University of Bahawalpur came in. Ranks now as QS prints them (exact or band, e.g. "1001-1200"), with `rank`, `qsEdition`, `qsPublished`, sources, and `qsConfirmed: false` for two ranks the press reports disagree on.
+- data-refresh workflow: July reminder to refresh QS ranks after the June release.
+
 ## [2.0.7] - 2026-11-25
 
 ### Fixed
@@ -120,6 +126,7 @@ Fixes from an agent-experience audit (7 agents, 14 real requests: 14/14 routed t
 - drap-drugs placeholder (not functional)
 - `.claude-plugin/plugin.json` manifest for `npx skills add` installation
 
+[2.0.8]: https://github.com/mzaeemkhan/pk-skill/compare/v2.0.7...v2.0.8
 [2.0.7]: https://github.com/mzaeemkhan/pk-skill/compare/v2.0.6...v2.0.7
 [2.0.6]: https://github.com/mzaeemkhan/pk-skill/compare/v2.0.5...v2.0.6
 [2.0.5]: https://github.com/mzaeemkhan/pk-skill/compare/v2.0.4...v2.0.5

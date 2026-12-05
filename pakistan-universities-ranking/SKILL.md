@@ -1,6 +1,6 @@
 ---
 name: pakistan-universities-ranking
-description: "Offline Pakistani university rankings — HEC category (W4–X), QS rank, city, sector for 60+ institutions. Use for \"top engineering universities\", \"LUMS rank\". Not for HEC recognition (hec-info)."
+description: "Offline Pakistani university rankings — QS World University Rankings 2027 position (18 ranked), HEC category (W4–X), city, sector for 60+ institutions. Use for \"top universities in Pakistan\", \"LUMS QS rank\". Not for HEC recognition (hec-info)."
 license: MIT
 metadata:
   category: reference
@@ -42,6 +42,9 @@ node scripts/universities.mjs stats
 
 ## Limitations
 
-- Rankings are approximate and may not reflect latest HEC updates
-- QS rankings are from 2024-2025 cycle
-- Offline only
+- QS ranks are from the **QS World University Rankings 2027** (published June 2026), taken from press reports of the release (ProPakistani, Dawn, The News) because QS's own table is not machine-readable. Top ranks are exact; lower ones are bands (e.g. 1001-1200). Ties are not marked.
+- Two ranks are disputed between reports and carry `qsConfirmed: false` with a `qsNote`: Bahauddin Zakariya University and International Islamic University. Say so when quoting them.
+- `qs: null` means not ranked in this edition (e.g. NED, FAST, GCU Lahore dropped out of the 2027 table).
+- HEC categories were last checked in 2024 and may have changed.
+- Output includes `rank` (position in this list), `qsEdition`, `qsPublished`, `qsSource` and `qsReportedBy`.
+- Offline only. A GitHub reminder opens each July to refresh it after QS's June release.

@@ -1,5 +1,24 @@
 #!/usr/bin/env node
 
+// Freshness metadata merged into every JSON object this script prints.
+const META = {
+  "dataAsOf": "2026-12-06 (petrol/HSD current only; older history unverified)",
+  "source": [
+    "https://www.ogra.org.pk",
+    "https://www.nation.com.pk/04-Dec-2026/petrol-price-rises-rs2-per-litre-diesel-becomes-cheaper-rs1"
+  ]
+};
+{
+  const log = console.log;
+  console.log = (s, ...r) => {
+    if (typeof s === "string" && s.trimStart().startsWith("{")) {
+      try { s = JSON.stringify({ ...JSON.parse(s), ...META }, null, 2); } catch {}
+    }
+    log(s, ...r);
+  };
+}
+
+
 // Pakistan petroleum fuel prices — OGRA with offline fallback
 // Prices in PKR per liter, government-notified fortnightly
 
@@ -14,6 +33,9 @@ const FUEL_TYPES = {
 // Each entry: effective date + prices for all 4 fuels
 // ponytail: offline fallback, scrape OGRA when it stops timing out behind Cloudflare
 const PRICE_HISTORY = [
+  // Verified 2026-12-06 against The Nation (OGRA notification, 4 Dec 2026). Kerosene/LDO not reported.
+  { effective: "2026-12-04", petrol: 313, diesel: 341, kerosene: null, ldo: null },
+  // Entries below could not be matched to OGRA notifications (they predate the Oct 2026 audit): treat as unverified.
   { effective: "2026-10-16", petrol: 252.10, diesel: 258.43, kerosene: 161.54, ldo: 147.68 },
   { effective: "2026-10-01", petrol: 248.68, diesel: 255.04, kerosene: 161.54, ldo: 147.68 },
   { effective: "2026-09-16", petrol: 248.68, diesel: 255.04, kerosene: 161.54, ldo: 147.68 },
@@ -40,23 +62,25 @@ const PRICE_HISTORY = [
   { effective: "2025-11-01", petrol: 248.68, diesel: 255.04, kerosene: 161.54, ldo: 147.68 },
 ];
 
-const LAST_UPDATED = "2026-10-16";
+const LAST_UPDATED = "2026-12-04";
+const VERIFIED = new Set(["2026-12-04"]);
 
 function getCurrent() {
   const latest = PRICE_HISTORY[0];
   const prev = PRICE_HISTORY[1];
   const fuels = Object.entries(FUEL_TYPES).map(([key, name]) => {
     const price = latest[key];
-    const prevPrice = prev[key];
-    const change = +(price - prevPrice).toFixed(2);
-    const changePct = prevPrice ? +((change / prevPrice) * 100).toFixed(2) : 0;
+    // Only compare against a verified previous entry; the older history is unverified.
+    const prevPrice = VERIFIED.has(prev.effective) ? prev[key] : null;
+    const change = price != null && prevPrice != null ? +(price - prevPrice).toFixed(2) : null;
+    const changePct = change != null && prevPrice ? +((change / prevPrice) * 100).toFixed(2) : null;
     return { fuel: name, key, price, previousPrice: prevPrice, change, changePercent: changePct, unit: "PKR/liter" };
   });
   return {
     effectiveDate: latest.effective,
     lastUpdated: LAST_UPDATED,
     source: "offline",
-    note: "Prices from OGRA notifications. Offline dataset — verify at ogra.org.pk for latest.",
+    note: "Petrol and HSD from OGRA's 4 Dec 2026 notification as reported by The Nation. Prices now change every few days (OGRA publishes daily): confirm at ogra.org.pk before relying on them. Kerosene/LDO for this date not reported (null).",
     fuels,
   };
 }
@@ -73,6 +97,7 @@ function getHistory(months) {
     source: "offline",
     history: filtered.map(e => ({
       effectiveDate: e.effective,
+      verified: VERIFIED.has(e.effective),
       petrol: e.petrol,
       diesel: e.diesel,
       kerosene: e.kerosene,
@@ -86,9 +111,10 @@ function compareFuel(fuelKey) {
     console.error(`Unknown fuel: ${fuelKey}. Options: ${Object.keys(FUEL_TYPES).join(", ")}`);
     process.exit(1);
   }
-  const entries = PRICE_HISTORY.map(e => ({
+  const entries = PRICE_HISTORY.filter(e => e[fuelKey] != null).map(e => ({
     effectiveDate: e.effective,
     price: e[fuelKey],
+    verified: VERIFIED.has(e.effective),
   }));
   const prices = entries.map(e => e.price);
   const min = Math.min(...prices);

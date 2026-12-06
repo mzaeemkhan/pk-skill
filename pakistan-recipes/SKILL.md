@@ -36,6 +36,7 @@ node scripts/recipes.mjs categories
 
 ## Limitations
 
+- Static reference compiled 2026-10-25. Every output carries `dataAsOf` and `source`.
 - Offline data — recipes are curated traditional versions
 - No user submissions or ratings
 - Serving sizes are approximate

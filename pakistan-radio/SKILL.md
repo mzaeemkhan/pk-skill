@@ -36,6 +36,7 @@ node scripts/radio.mjs category --type music
 
 ## Limitations
 
+- **Data date:** Station list predates Oct 2026 and was not re-checked.
 - Station data is a curated snapshot — new stations may not be listed
 - Frequencies may vary slightly by transmission area
 - Does not include AM/SW stations or internet-only streams

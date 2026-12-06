@@ -19,7 +19,7 @@ const DISCOS = [
   {
     name: "FESCO",
     fullName: "Faisalabad Electric Supply Company",
-    website: "https://fesco.gov.pk",
+    website: "https://www.fesco.com.pk",
     scheduleUrl: "https://ccms.pitc.com.pk/FeederDetails",
     helpline: "118",
     complaintHelpline: "0800-66555",
@@ -46,7 +46,7 @@ const DISCOS = [
     name: "MEPCO",
     fullName: "Multan Electric Power Company",
     website: "https://mepco.com.pk",
-    scheduleUrl: "https://mepco.com.pk/load-shedding-schedule-for-consumer/",
+    scheduleUrl: "https://ccms.pitc.com.pk/FeederDetails",
     helpline: "118",
     complaintHelpline: "0800-63726",
     smsCode: "Send feeder code to 8118",
@@ -71,7 +71,7 @@ const DISCOS = [
   {
     name: "PESCO",
     fullName: "Peshawar Electric Supply Company",
-    website: "https://pesco.gov.pk",
+    website: "https://pesco.com.pk",
     scheduleUrl: "https://ccms.pitc.com.pk/FeederDetails",
     helpline: "118",
     complaintHelpline: "0800-73726",
@@ -136,7 +136,7 @@ const DISCOS = [
   {
     name: "HAZECO",
     fullName: "Hazara Electric Supply Company",
-    website: "https://hazeco.gov.pk",
+    website: "https://hazeco.com.pk",
     scheduleUrl: "https://ccms.pitc.com.pk/FeederDetails",
     helpline: "118",
     complaintHelpline: "0992-383600",
@@ -340,11 +340,15 @@ async function feederStatus(code) {
     console.error("Feeder code must be exactly 6 digits (printed on the electricity bill as 'Feeder Code'). Bill reference numbers are not accepted: that lookup exposes the account holder's personal details.");
     process.exit(1);
   }
-  const page = await fetchRetry(PITC_FEEDER, { headers: { "User-Agent": UA } });
-  if (!page.ok) throw new Error(`PITC feeder page HTTP ${page.status}`);
-  const html = await page.text();
-  const token = html.match(/_token:\s*"([^"]+)"/)?.[1];
-  if (!token) throw new Error("PITC feeder page changed: no request token found");
+  // PITC sometimes serves a 200 page without the request token; fetching again usually gets the real one.
+  let page, token;
+  for (let attempt = 0; attempt < 2 && !token; attempt++) {
+    if (attempt) await new Promise((r) => setTimeout(r, 2000));
+    page = await fetchRetry(PITC_FEEDER, { headers: { "User-Agent": UA } });
+    if (!page.ok) throw new Error(`PITC feeder page HTTP ${page.status}`);
+    token = (await page.text()).match(/_token:\s*"([^"]+)"/)?.[1];
+  }
+  if (!token) throw new Error("PITC feeder page returned no request token twice (site issue or page changed)");
   const cookie = (page.headers.getSetCookie?.() || []).map((c) => c.split(";")[0]).join("; ");
   const res = await fetchRetry(`${PITC_FEEDER}/info`, {
     method: "POST",

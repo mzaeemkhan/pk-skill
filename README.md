@@ -289,9 +289,12 @@ Every skill has a cheap read-only check in `smoke.json`.
 node scripts/smoke.mjs                 # all skills
 node scripts/smoke.mjs --only offline  # no network
 node scripts/smoke.mjs --skill sbp-rates
+node scripts/links.mjs                 # check every URL in scripts and docs
 ```
 
 GitHub Actions runs offline checks on every push/PR touching scripts, and the full suite daily at 08:00 PKT. A failing scheduled run opens a "Smoke test failures" issue; the next passing run closes it. Some Pakistani sources (FPSC, NJP, Pakistan Railways, SBP, hamariweb) drop or block non-Pakistani datacenter IPs; their `smoke.json` entries have `"ci": false`, so CI (`--ci`) skips them. Run the full suite locally from Pakistan to cover them.
+
+The smoke test also fails any output containing a CNIC- or mobile-number-shaped value (cnic-calculator is exempt: its output is CNICs by design). A weekly **Link check** workflow opens a "Dead links" issue for 404s and DNS failures.
 
 ## License
 

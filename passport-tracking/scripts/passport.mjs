@@ -1,5 +1,24 @@
 #!/usr/bin/env node
 
+// Freshness metadata merged into every JSON object this script prints.
+const META = {
+  "dataAsOf": "2026-12-06 (e-Passport fees from DGIP official chart); offices and requirements unverified (pre-2026-10)",
+  "source": [
+    "https://dgip.gov.pk/assets/img/e-PassportFeeList.png",
+    "https://dgip.gov.pk/eServices/online-passport.php"
+  ]
+};
+{
+  const log = console.log;
+  console.log = (s, ...r) => {
+    if (typeof s === "string" && s.trimStart().startsWith("{")) {
+      try { s = JSON.stringify({ ...JSON.parse(s), ...META }, null, 2); } catch {}
+    }
+    log(s, ...r);
+  };
+}
+
+
 const OFFICES = [
   { city: "Islamabad", name: "Regional Passport Office", address: "Aabpara, Islamabad", phone: "051-9261649", timings: "Mon-Thu 8:00-15:00, Fri 8:00-12:30" },
   { city: "Islamabad", name: "Passport & Immigration HQ (DGIP)", address: "Shaheed-e-Millat Secretariat, Islamabad", phone: "051-9208670", timings: "Mon-Thu 8:00-15:00, Fri 8:00-12:30" },
@@ -25,26 +44,25 @@ const OFFICES = [
 ];
 
 const FEES = {
+  passportType: "e-Passport (chip-based); 36 or 72 pages",
   normal: {
     processingTime: "4-6 weeks",
-    pages36: "Rs. 3,000",
-    pages72: "Rs. 5,400",
-    pages100: "Rs. 6,750",
+    "36 pages, 5 years": "Rs. 9,000",
+    "36 pages, 10 years": "Rs. 13,500",
+    "72 pages, 5 years": "Rs. 16,500",
+    "72 pages, 10 years": "Rs. 24,750",
   },
   urgent: {
     processingTime: "7 working days",
-    pages36: "Rs. 5,000",
-    pages72: "Rs. 9,000",
-    pages100: "Rs. 12,000",
+    "36 pages, 5 years": "Rs. 15,000",
+    "36 pages, 10 years": "Rs. 22,500",
+    "72 pages, 5 years": "Rs. 27,000",
+    "72 pages, 10 years": "Rs. 40,500",
   },
-  fastTrack: {
-    processingTime: "3 working days",
-    pages36: "Rs. 9,000",
-    pages72: "Rs. 12,000",
-    pages100: "Rs. 15,000",
-  },
+  fastTrack: "Offered in 47 cities per DGIP; its fee is not on DGIP's e-Passport fee chart — confirm at the passport office.",
+  verification: "Normal and urgent fees read from DGIP's official e-Passport fee chart (dgip.gov.pk/assets/img/e-PassportFeeList.png) on 2026-12-06.",
   validity: {
-    adults: "10 years",
+    adults: "5 or 10 years (fee differs)",
     minors: "5 years (under 18)",
   },
   payment: "Bank challan (HBL, NBP, UBL branches) or online via 1Link",
@@ -77,7 +95,7 @@ const REQUIREMENTS = {
     "4. Biometric verification (fingerprints + photo at office)",
     "5. Collect passport after processing (or by courier for additional fee)",
   ],
-  onlineApplication: "https://onlinepassport.dgip.gov.pk/",
+  onlineApplication: "https://dgip.gov.pk/eServices/online-passport.php",
   trackingWebsite: "https://dgip.gov.pk/",
   trackingSMS: "Send CNIC number to 8500",
 };

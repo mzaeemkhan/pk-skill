@@ -42,6 +42,7 @@ node scripts/nikah.mjs checklist
 
 ## Limitations
 
+- **Data date:** Mehr reference rates gold Rs 401,936/tola and silver Rs 5,108/tola (Business Recorder, 5 Dec 2026). Wedding cost tiers are older estimates.
 - Reference gold/silver rates are hardcoded approximations — verify current market rates
 - Wedding cost ranges are rough estimates based on city tier
 - Religious guidance is for reference only — consult a scholar for specific rulings

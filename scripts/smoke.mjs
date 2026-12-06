@@ -23,9 +23,17 @@ const entries = Object.entries(config).filter(([name, e]) =>
   (!skill || name === skill) && (!only || (only === "live") === e.live) && !(ci && e.ci === false));
 if (!entries.length) { console.error("no matching skills"); process.exit(2); }
 
+// Personal data that must never appear in skill output (PITC once returned CNIC + phone for any bill reference).
+// Entries whose output is CNIC-shaped by design set "piiExpected": true.
+const PII = [
+  ["CNIC", /(?<![\d-])\d{5}-\d{7}-\d(?![\d-])|(?<!\d)\d{13}(?!\d)/],
+  ["mobile number", /(?<!\d)(?:\+?92[- ]?|0)3\d{2}[- ]?\d{7}(?!\d)/],
+];
+const findPii = (text) => PII.filter(([, re]) => re.test(text)).map(([label]) => label);
+
 const isEmpty = (v) => v == null || (Array.isArray(v) ? v.length === 0 : typeof v === "object" && Object.keys(v).length === 0);
 
-function run(name, { script, args, live }) {
+function run(name, { script, args, live, piiExpected }) {
   const started = Date.now();
   return new Promise((resolve) => {
     execFile(process.execPath, [script, ...args], { cwd: join(ROOT, name), timeout: TIMEOUT_MS, maxBuffer: 20 * 1024 * 1024 },
@@ -38,6 +46,8 @@ function run(name, { script, args, live }) {
         } else {
           try { if (isEmpty(JSON.parse(stdout))) { status = "fail"; reason = "empty JSON"; } }
           catch { status = "fail"; reason = "stdout is not JSON"; }
+          const pii = status === "pass" && !piiExpected ? findPii(stdout) : [];
+          if (pii.length) { status = "fail"; reason = `output contains a ${pii.join(" and ")}-shaped value`; }
         }
         if (status === "fail" && /blocked|403|cloudflare/i.test(reason)) status = "blocked";
         resolve({ skill: name, live, args: args.join(" "), status, ms, reason: reason.slice(0, 200) });

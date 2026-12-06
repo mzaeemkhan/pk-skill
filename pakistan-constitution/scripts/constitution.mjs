@@ -1,5 +1,15 @@
 #!/usr/bin/env node
 
+// Adds dataAsOf/source to every JSON object this script prints.
+const __META = { dataAsOf: "2026-12-06", source: "Constitution of Pakistan 1973 (na.gov.pk); article texts summarised. 26th/27th Amendment details from Dawn, Geo/The News and EUAA reporting" };
+const __log = console.log;
+console.log = (s, ...r) => {
+  if (typeof s === "string" && s.startsWith("{")) {
+    try { return __log(JSON.stringify({ ...JSON.parse(s), ...__META }, null, s.includes("\n") ? 2 : 0)); } catch {}
+  }
+  __log(s, ...r);
+};
+
 const PARTS = [
   { number: 1, title: 'Introductory', articles: '1-6' },
   { number: 2, title: 'Fundamental Rights and Principles of Policy', articles: '8-40' },
@@ -133,7 +143,7 @@ const ARTICLES = [
   { number: 239, part: 11, title: 'Constitution Amendment Bill', text: 'A Bill to amend the Constitution may originate in either House and, when the Bill has been passed by the votes of not less than two-thirds of the total membership of the House, it shall be transmitted to the other House.' },
 
   // Part XII: Miscellaneous (key articles)
-  { number: 243, part: 12, title: 'Command of Armed Forces', text: 'The Federal Government shall have control and command of the Armed Forces.' },
+  { number: 243, part: 12, title: 'Command of Armed Forces', text: 'The Federal Government shall have control and command of the Armed Forces. (Amended by the 27th Amendment, 2025: creates the Chief of Defence Forces, held by the Chief of Army Staff, and grants lifetime immunity to the President and to holders of the Field Marshal and equivalent ranks.)' },
   { number: 245, part: 12, title: 'Protection of Armed Forces', text: 'The Armed Forces shall, under the directions of the Federal Government, defend Pakistan against external aggression or threat of war, and, subject to law, act in aid of civil power when called upon to do so.' },
   { number: 251, part: 12, title: 'National language', text: 'The National language of Pakistan is Urdu, and arrangements shall be made for its being used for official and other purposes within fifteen years from the commencing day. The English language may be used for official purposes until arrangements are made for its replacement by Urdu. Without prejudice to the status of the National language, a Provincial Assembly may by law prescribe measures for the teaching, promotion and use of a provincial language in addition to the national language.' },
   { number: 256, part: 12, title: 'Private armies forbidden', text: 'No private organization capable of functioning as a military organization shall be formed, and any such organization shall be illegal.' },
@@ -168,7 +178,8 @@ const AMENDMENTS = [
   { number: 23, year: 2017, summary: 'Extended military courts for another two years; provisions for trial of terrorism offences by military courts.' },
   { number: 24, year: 2017, summary: 'Updated census-based seat allocation; adjusted delimitation timeline provisions.' },
   { number: 25, year: 2018, summary: 'Merged FATA into Khyber Pakhtunkhwa; provided for seats in KP Assembly for tribal districts; transitional provisions for merged areas.' },
-  { number: 26, year: 2024, summary: 'Increased Supreme Court bench size; established constitutional courts/benches; modified judicial appointment process; raised retirement age for judges; restructured Supreme Judicial Council.' },
+  { number: 26, year: 2024, date: '2024-10-21', summary: 'Created constitutional benches in the Supreme Court (Art. 191A) and High Courts (Art. 202A), which take over suo motu and constitutional cases; a Special Parliamentary Committee picks the Chief Justice of Pakistan from the three most senior judges for a fixed three-year term; Judicial Commission expanded with parliamentarians; added the right to a clean, healthy and sustainable environment (Art. 9A); riba to be eliminated by 1 January 2028.' },
+  { number: 27, year: 2025, date: '2025-11-13', summary: 'Created a Federal Constitutional Court as the apex court for constitutional matters, leaving the Supreme Court mainly with civil and criminal appeals; rewrote Article 243 to create the post of Chief of Defence Forces, held by the Chief of Army Staff; gave lifetime immunity from arrest and proceedings to the President and holders of the Field Marshal and equivalent ranks.' },
 ];
 
 function parseArgs(args) {

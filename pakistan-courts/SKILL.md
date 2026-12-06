@@ -39,6 +39,7 @@ node scripts/courts.mjs bars
 
 ## Limitations
 
+- **Data date:** Court structure checked 2026-12-06, including the Federal Constitutional Court created by the 27th Amendment (Nov 2025). Bench and bar details are older and not re-verified.
 - Reference data only — cannot search case records
 - Case search requires login at individual court websites
 - Offline only

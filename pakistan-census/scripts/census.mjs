@@ -1,5 +1,20 @@
 #!/usr/bin/env node
 
+// Data freshness: merged into every JSON object this script prints (errors excepted).
+const META = {
+  "dataAsOf": "2026-12-06 (province totals checked)",
+  "source": "PBS 7th Population and Housing Census 2023, final results approved by CCI on 5 Aug 2023 (pbs.gov.pk)",
+  "note": "Province totals match PBS (Punjab 127.69M, Sindh 55.69M, KP 40.86M, Balochistan 14.89M, ICT 2.36M; Pakistan 241.49M). AJK and Gilgit-Baltistan were not part of the PBS 2023 census; their figures come from other estimates. City populations are approximate and not re-verified."
+};
+const printLine = console.log;
+console.log = (out, ...rest) => {
+  try {
+    const o = JSON.parse(out);
+    if (o && typeof o === "object" && !Array.isArray(o) && !("error" in o)) out = JSON.stringify({ ...o, ...META }, null, 2);
+  } catch {}
+  printLine(out, ...rest);
+};
+
 const PROVINCES = [
   { name: "Punjab", population: 127688922, area_sqkm: 205344, capital: "Lahore", districts: 36 },
   { name: "Sindh", population: 55696325, area_sqkm: 140914, capital: "Karachi", districts: 30 },

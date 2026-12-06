@@ -1,5 +1,20 @@
 #!/usr/bin/env node
 
+// Data freshness: merged into every JSON object this script prints (errors excepted).
+const META = {
+  "dataAsOf": "2026-12-06 (cybercrime number re-checked; others unverified, pre-2026-10)",
+  "source": "NCCIA helpline 1799: PID press release (3 Jun 2025) and Dawn (Nov 2026). Other numbers: earlier public listings",
+  "note": "Only 1799 was re-verified. In a real emergency 15 (police) and 1122 (rescue) are the safest numbers to try."
+};
+const printLine = console.log;
+console.log = (out, ...rest) => {
+  try {
+    const o = JSON.parse(out);
+    if (o && typeof o === "object" && !Array.isArray(o) && !("error" in o)) out = JSON.stringify({ ...o, ...META }, null, 2);
+  } catch {}
+  printLine(out, ...rest);
+};
+
 const NUMBERS = [
   // Police
   { name: 'Police Emergency', number: '15', category: 'police', description: 'National police emergency line', cities: ['all'], available24x7: true },
@@ -15,13 +30,13 @@ const NUMBERS = [
   { name: 'Aman Foundation Ambulance', number: '1021', category: 'medical', description: 'Aman Foundation ambulance service — Karachi', cities: ['Karachi'], available24x7: true },
   { name: 'Chippa Foundation', number: '1020', category: 'medical', description: 'Chippa Foundation ambulance & welfare — Karachi/Sindh', cities: ['Karachi', 'Hyderabad', 'Sindh'], available24x7: true },
   { name: 'Rescue 1166', number: '1166', category: 'rescue', description: 'KPK Emergency Rescue Service', cities: ['Peshawar', 'KPK'], available24x7: true },
-  { name: 'Balochistan Rescue', number: '1199', category: 'rescue', description: 'Balochistan Emergency Service', cities: ['Quetta', 'Balochistan'], available24x7: true },
+  { name: 'Balochistan Rescue', number: '1199', category: 'rescue', description: 'Balochistan Emergency Service — number not confirmed (2026-12-06); Rescue 1122 (MERC) operates on Balochistan highways', cities: ['Quetta', 'Balochistan'], available24x7: true, unverified: true },
 
   // Helplines
   { name: 'Pakistan Citizens Portal', number: '8090', category: 'helpline', description: 'PM Citizen Portal — complaints and grievances', cities: ['all'], available24x7: false },
   { name: 'Child Protection Helpline', number: '1121', category: 'helpline', description: 'Report child abuse / exploitation', cities: ['all'], available24x7: true },
   { name: 'Women Helpline', number: '1043', category: 'helpline', description: 'Women in distress helpline', cities: ['all'], available24x7: true },
-  { name: 'Cyber Crime (FIA)', number: '9911', category: 'helpline', description: 'FIA Cyber Crime Wing — report online fraud, harassment', cities: ['all'], available24x7: false },
+  { name: 'Cyber Crime (NCCIA)', number: '1799', category: 'helpline', description: 'National Cyber Crime Investigation Agency (replaced the FIA Cyber Crime Wing in 2025) — report online fraud, harassment, hacking', cities: ['all'], available24x7: true },
   { name: 'Anti-Corruption Helpline', number: '1055', category: 'helpline', description: 'Report corruption — NAB helpline', cities: ['all'], available24x7: false },
   { name: 'Drug Abuse Helpline', number: '0800-98786', category: 'helpline', description: 'Anti-Narcotics Force helpline', cities: ['all'], available24x7: false },
   { name: 'Missing Persons (COIP)', number: '051-9208491', category: 'helpline', description: 'Commission of Inquiry on Enforced Disappearances', cities: ['all'], available24x7: false },

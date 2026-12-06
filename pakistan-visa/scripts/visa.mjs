@@ -1,8 +1,28 @@
 #!/usr/bin/env node
 
+// Freshness metadata merged into every JSON object this script prints.
+const META = {
+  "dataAsOf": "2026-12-06 for the 10 entries with a `checked` date; all others unverified (pre-2026-10)",
+  "source": [
+    "https://en.wikipedia.org/wiki/Visa_requirements_for_Pakistani_citizens",
+    "https://www.passportindex.org/passport/pakistan/"
+  ],
+  "note": "Visa rules change often. Confirm with the destination's embassy or official e-visa portal before booking travel."
+};
+{
+  const log = console.log;
+  console.log = (s, ...r) => {
+    if (typeof s === "string" && s.trimStart().startsWith("{")) {
+      try { s = JSON.stringify({ ...JSON.parse(s), ...META }, null, 2); } catch {}
+    }
+    log(s, ...r);
+  };
+}
+
+
 const COUNTRIES = [
   // Visa-free
-  { country: 'Qatar', region: 'middle-east', visaType: 'visa-free', maxStay: 30, notes: 'Visa-free for 30 days' },
+  { country: 'Qatar', region: 'middle-east', visaType: 'visa-required', notes: 'Visa-free/on-arrival entry for Pakistanis was reported suspended from 1 Apr 2026; other guides still list a 30-day waiver. Check Qatar\'s official portal before travel.', checked: '2026-12-06', confirmed: false },
   { country: 'Dominica', region: 'caribbean', visaType: 'visa-free', maxStay: 21, notes: '21 days' },
   { country: 'Haiti', region: 'caribbean', visaType: 'visa-free', maxStay: 90, notes: '3 months' },
   { country: 'Micronesia', region: 'oceania', visaType: 'visa-free', maxStay: 30, notes: '30 days' },
@@ -36,12 +56,12 @@ const COUNTRIES = [
   { country: 'Tanzania', region: 'africa', visaType: 'visa-on-arrival', maxStay: 90, cost: '$50', notes: 'Visa on arrival or e-visa' },
 
   // E-visa
-  { country: 'Turkey', region: 'middle-east', visaType: 'e-visa', maxStay: 30, cost: '$50+', processingTime: '1-3 days', notes: 'e-Visa via evisa.gov.tr' },
-  { country: 'Malaysia', region: 'southeast-asia', visaType: 'e-visa', maxStay: 30, cost: '$25', processingTime: '2-5 days', notes: 'eNTRI or eVisa via windowmalaysia.my' },
-  { country: 'Azerbaijan', region: 'central-asia', visaType: 'e-visa', maxStay: 30, cost: '$26', processingTime: '3 days', notes: 'ASAN e-Visa' },
+  { country: 'Turkey', region: 'middle-east', visaType: 'e-visa', maxStay: 30, cost: '$50+', processingTime: '1-3 days', notes: 'Conditional e-Visa via evisa.gov.tr: only with a valid Schengen, US, UK or Ireland visa or residence permit. Otherwise apply at the Turkish embassy.', checked: '2026-12-06' },
+  { country: 'Malaysia', region: 'southeast-asia', visaType: 'e-visa', maxStay: 30, cost: '$25', processingTime: '2-5 days', notes: 'eNTRI or eVisa via windowmalaysia.my', checked: '2026-12-06' },
+  { country: 'Azerbaijan', region: 'central-asia', visaType: 'e-visa', maxStay: 30, cost: '$26', processingTime: '3 days', notes: 'ASAN e-Visa', checked: '2026-12-06' },
   { country: 'Ethiopia', region: 'africa', visaType: 'e-visa', maxStay: 90, cost: '$82', processingTime: '1-3 days', notes: 'e-Visa via evisa.gov.et' },
   { country: 'Kenya', region: 'africa', visaType: 'e-visa', maxStay: 90, cost: '$51', processingTime: '2-7 days', notes: 'eTA via etakenya.go.ke' },
-  { country: 'Sri Lanka', region: 'south-asia', visaType: 'e-visa', maxStay: 30, cost: '$50', processingTime: '1-3 days', notes: 'ETA via eta.gov.lk' },
+  { country: 'Sri Lanka', region: 'south-asia', visaType: 'e-visa', maxStay: 30, cost: 'Free (reported from 26 May 2026; was $50)', processingTime: '1-3 days', notes: 'ETA via eta.gov.lk, double entry. Free tourist ETA for Pakistanis reported from 26 May 2026 — single source, confirm on eta.gov.lk.', checked: '2026-12-06', confirmed: false },
   { country: 'Myanmar', region: 'southeast-asia', visaType: 'e-visa', maxStay: 28, cost: '$50', processingTime: '3-5 days', notes: 'e-Visa for tourism' },
   { country: 'Tajikistan', region: 'central-asia', visaType: 'e-visa', maxStay: 45, cost: '$50', processingTime: '2-5 days', notes: 'e-Visa' },
   { country: 'Uzbekistan', region: 'central-asia', visaType: 'e-visa', maxStay: 30, cost: '$20', processingTime: '2-3 days', notes: 'e-Visa via e-visa.gov.uz' },
@@ -57,8 +77,8 @@ const COUNTRIES = [
   { country: 'Kyrgyzstan', region: 'central-asia', visaType: 'e-visa', maxStay: 30, cost: '$60-90', processingTime: '3-5 days', notes: 'e-Visa via evisa.e-gov.kg' },
 
   // Visa required — major destinations
-  { country: 'United States', region: 'north-america', visaType: 'visa-required', notes: 'B1/B2 visa, interview required at US Embassy' },
-  { country: 'United Kingdom', region: 'europe', visaType: 'visa-required', notes: 'Standard visitor visa, online application' },
+  { country: 'United States', region: 'north-america', visaType: 'visa-required', notes: 'B1/B2 visa, interview required at US Embassy', checked: '2026-12-06' },
+  { country: 'United Kingdom', region: 'europe', visaType: 'visa-required', notes: 'Standard visitor visa, online application', checked: '2026-12-06' },
   { country: 'Canada', region: 'north-america', visaType: 'visa-required', notes: 'Visitor visa, online or VAC application' },
   { country: 'Australia', region: 'oceania', visaType: 'visa-required', notes: 'Visitor visa (subclass 600)' },
   { country: 'Germany', region: 'europe', visaType: 'visa-required', notes: 'Schengen visa via German Embassy/VFS' },
@@ -69,10 +89,10 @@ const COUNTRIES = [
   { country: 'China', region: 'east-asia', visaType: 'visa-required', notes: 'Tourist visa via Chinese Embassy' },
   { country: 'Japan', region: 'east-asia', visaType: 'visa-required', notes: 'Tourist visa via Japanese Embassy' },
   { country: 'South Korea', region: 'east-asia', visaType: 'visa-required', notes: 'Tourist visa via Korean Embassy' },
-  { country: 'Saudi Arabia', region: 'middle-east', visaType: 'visa-required', notes: 'Tourist visa or Umrah/Hajj visa. Tourist e-visa available for some nationalities.' },
-  { country: 'UAE', region: 'middle-east', visaType: 'visa-required', notes: 'Visit visa — sponsor or hotel booking required, or transit visa' },
+  { country: 'Saudi Arabia', region: 'middle-east', visaType: 'visa-required', notes: 'Tourist visa or Umrah/Hajj visa. Tourist e-visa available for some nationalities.', checked: '2026-12-06' },
+  { country: 'UAE', region: 'middle-east', visaType: 'visa-required', notes: 'Visit visa — sponsor or hotel booking required, or transit visa', checked: '2026-12-06' },
   { country: 'Kuwait', region: 'middle-east', visaType: 'visa-required', notes: 'Work/visit visa, sponsor required' },
-  { country: 'Thailand', region: 'southeast-asia', visaType: 'visa-required', notes: 'Tourist visa via Thai Embassy' },
+  { country: 'Thailand', region: 'southeast-asia', visaType: 'e-visa', processingTime: '3-5 working days', notes: 'Tourist visa applied online via Thailand e-Visa (thaievisa.go.th).', checked: '2026-12-06' },
   { country: 'Singapore', region: 'southeast-asia', visaType: 'visa-required', notes: 'Tourist visa via Singapore Embassy/VFS' },
   { country: 'Russia', region: 'europe', visaType: 'visa-required', notes: 'Tourist visa via Russian Embassy' },
   { country: 'South Africa', region: 'africa', visaType: 'visa-required', notes: 'Tourist visa via SA Embassy/VFS' },

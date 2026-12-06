@@ -1,5 +1,15 @@
 #!/usr/bin/env node
 
+// Adds dataAsOf/source to every JSON object this script prints.
+const __META = { dataAsOf: "2026-10-25", source: "Compiled traditional recipes; static reference" };
+const __log = console.log;
+console.log = (s, ...r) => {
+  if (typeof s === "string" && s.startsWith("{")) {
+    try { return __log(JSON.stringify({ ...JSON.parse(s), ...__META }, null, s.includes("\n") ? 2 : 0)); } catch {}
+  }
+  __log(s, ...r);
+};
+
 const RECIPES = [
   { name: "Chicken Biryani", category: "main-course", servings: 6, prepTime: "30 min", cookTime: "60 min", difficulty: "medium",
     ingredients: ["1 kg chicken pieces","3 cups basmati rice (soaked 30 min)","2 large onions (sliced, fried golden)","1 cup yogurt","2 tomatoes (chopped)","1 tbsp ginger-garlic paste","1 tsp turmeric","1 tsp red chili powder","1 tsp garam masala","1/2 tsp cumin seeds","4 green cardamom","2 bay leaves","4 cloves","1 cinnamon stick","1/2 cup cooking oil","1/4 cup fresh mint leaves","1/4 cup fresh coriander","1 tsp saffron (in 2 tbsp warm milk)","Salt to taste","2 green chilies (slit)"],

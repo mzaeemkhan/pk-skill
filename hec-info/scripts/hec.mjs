@@ -1,5 +1,20 @@
 #!/usr/bin/env node
 
+// Data freshness: merged into every JSON object this script prints (errors excepted).
+const META = {
+  "dataAsOf": "unverified (pre-2026-10)",
+  "source": "HEC recognized universities and DAIs list (hec.gov.pk)",
+  "note": "Recognition status was not re-checked on 2026-12-06. Confirm a university on hec.gov.pk before admission or degree attestation."
+};
+const printLine = console.log;
+console.log = (out, ...rest) => {
+  try {
+    const o = JSON.parse(out);
+    if (o && typeof o === "object" && !Array.isArray(o) && !("error" in o)) out = JSON.stringify({ ...o, ...META }, null, 2);
+  } catch {}
+  printLine(out, ...rest);
+};
+
 // ponytail: static DB from hec.gov.pk recognized list. Refresh by re-scraping if stale.
 const UNIVERSITIES = [
   { name: "Abasyn University", province: "KPK", sector: "Private", discipline: "General" },

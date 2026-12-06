@@ -39,6 +39,7 @@ node scripts/passport.mjs track --token ABC123456
 
 ## Limitations
 
+- **Data date:** e-Passport normal/urgent fees for 36 and 72 pages, 5 and 10 years, read from DGIP's official fee chart on 2026-12-06. Fast Track (47 cities) fee is not on that chart. Office list and requirements are older data. Online application: dgip.gov.pk/eServices/online-passport.php.
 - Offline reference data — tracking requires visiting dgip.gov.pk or SMS 8500
 - No live application status tracking (DGIP website requires session/CAPTCHA)
 - Fees may change — verify at dgip.gov.pk before applying

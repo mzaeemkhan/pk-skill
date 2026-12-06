@@ -42,6 +42,7 @@ node scripts/provinces.mjs stats
 
 ## Limitations
 
+- **Data date:** Data predates Oct 2026 and is not re-verified (`dataAsOf` in output). District counts can change.
 - 2023 digital census data (approximate)
 - District list may not reflect latest administrative changes
 - Offline only

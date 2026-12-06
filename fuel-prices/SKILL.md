@@ -36,6 +36,7 @@ node scripts/fuel.mjs fuels
 
 ## Limitations
 
+- **Data date:** current petrol (Rs 313) and HSD (Rs 341) verified 2026-12-06 from OGRA's 4 Dec 2026 notification (reported by The Nation). Older history entries could not be matched to OGRA notifications and are marked `verified: false`. Prices now change every few days; OGRA publishes them daily at ogra.org.pk.
 - Prices updated fortnightly by government notification
 - OGRA website may be unreachable (Cloudflare) — falls back to offline dataset
 - Offline data has a lastUpdated date; prices may have changed since

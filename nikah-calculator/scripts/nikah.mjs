@@ -1,8 +1,27 @@
 #!/usr/bin/env node
 
+// Freshness metadata merged into every JSON object this script prints.
+const META = {
+  "dataAsOf": "2026-12-05 (gold/silver rates); wedding cost tiers unverified (pre-2026-10)",
+  "source": [
+    "https://brecorder.com/news/40452203/gold-price-per-tola-gains-rs14500-in-pakistan"
+  ],
+  "note": "Mehr values use the reference gold/silver rates above; wedding cost estimates are rough and older."
+};
+{
+  const log = console.log;
+  console.log = (s, ...r) => {
+    if (typeof s === "string" && s.trimStart().startsWith("{")) {
+      try { s = JSON.stringify({ ...JSON.parse(s), ...META }, null, 2); } catch {}
+    }
+    log(s, ...r);
+  };
+}
+
+
 // Reference rates (approximate — verify current market rates)
-const GOLD_PER_TOLA_PKR = 230000;
-const SILVER_PER_TOLA_PKR = 2800;
+const GOLD_PER_TOLA_PKR = 401936; // 24K, Business Recorder close 5 Dec 2026
+const SILVER_PER_TOLA_PKR = 5108; // Business Recorder 5 Dec 2026
 const GRAMS_PER_TOLA = 11.664;
 
 // Islamic reference values

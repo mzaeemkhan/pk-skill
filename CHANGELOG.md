@@ -3,6 +3,30 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] - 2026-12-06
+
+### Added
+- `scripts/links.mjs` and a weekly **Link check** workflow: every literal URL in the skills' scripts and docs is checked; 404/410 and DNS failures open a "Dead links" issue, bot blocks and timeouts are reported only.
+- Smoke test fails any skill output containing a CNIC- or mobile-number-shaped value (`piiExpected: true` exempts cnic-calculator).
+- `dataAsOf` and `source` on the output of every offline dataset skill.
+- `.gitattributes`: LF line endings everywhere.
+
+### Fixed (freshness audit of 27 offline skills)
+- fuel-prices: petrol Rs 252 / HSD Rs 258 was not traceable to OGRA; now Rs 313 / Rs 341 (OGRA, 4 Dec 2026). Old history marked unverified. OGRA now revises prices every few days, so this table goes stale fast.
+- passport-tracking: fees from DGIP's current chart (36 pages, 5 years: Rs 9,000 normal / 15,000 urgent; 10-year and 72-page rates added). Dead online-passport link replaced.
+- zakat-calculator, nikah-calculator: gold Rs 401,936/tola and silver Rs 5,108/tola (5 Dec 2026), replacing Rs 230,000-245,000 and Rs 2,800-3,000.
+- pakistan-visa: Thailand now e-visa; Turkey e-visa conditions; Qatar and Sri Lanka changes marked unconfirmed.
+- hajj-umrah-guide: government scheme Rs 1,200,000 for 2027.
+- secp-company: dead efiling link replaced with leap.secp.gov.pk. vehicle-tax, pta-imei-check, secp fees marked estimates (no reachable official figures).
+- pakistan-constitution: 27th Amendment (13 Nov 2025: Federal Constitutional Court, Chief of Defence Forces) added; 26th Amendment summary corrected.
+- pakistan-history: events through 2025 (Feb 2024 election, May 2025 conflict, 26th/27th Amendments).
+- pakistan-army-ranks: Field Marshal conferred twice (Ayub Khan 1959, Asim Munir 2025); Chief of Defence Forces noted as an appointment.
+- pakistan-courts: Federal Constitutional Court added at the top of the hierarchy.
+- pakistan-holidays: 2026 corrected against the Cabinet Division circular (Eid ul-Adha 26-28 May, Youm-e-Takbeer added, Shab-e-Meraj optional); all 2027 dates marked tentative.
+- emergency-numbers: cyber crime is NCCIA 1799 (was FIA 9911).
+- postal-codes: Quetta GPO 87300 (was 87000).
+- load-shedding: FESCO/PESCO/HAZECO websites moved to .com.pk; MEPCO's schedule page is gone, so it points to PITC's feeder page; feeder lookup retries when PITC serves a page without its request token.
+
 ## [2.0.8] - 2026-12-06
 
 ### Changed
@@ -126,6 +150,7 @@ Fixes from an agent-experience audit (7 agents, 14 real requests: 14/14 routed t
 - drap-drugs placeholder (not functional)
 - `.claude-plugin/plugin.json` manifest for `npx skills add` installation
 
+[2.1.0]: https://github.com/mzaeemkhan/pk-skill/compare/v2.0.8...v2.1.0
 [2.0.8]: https://github.com/mzaeemkhan/pk-skill/compare/v2.0.7...v2.0.8
 [2.0.7]: https://github.com/mzaeemkhan/pk-skill/compare/v2.0.6...v2.0.7
 [2.0.6]: https://github.com/mzaeemkhan/pk-skill/compare/v2.0.5...v2.0.6

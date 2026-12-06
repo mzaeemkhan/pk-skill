@@ -1,5 +1,15 @@
 #!/usr/bin/env node
 
+// Adds dataAsOf/source to every JSON object this script prints.
+const __META = { dataAsOf: "2026-12-06", source: "Compiled reference; 2024-2025 events from Dawn, Al Jazeera, NPR and VOA reporting" };
+const __log = console.log;
+console.log = (s, ...r) => {
+  if (typeof s === "string" && s.startsWith("{")) {
+    try { return __log(JSON.stringify({ ...JSON.parse(s), ...__META }, null, s.includes("\n") ? 2 : 0)); } catch {}
+  }
+  __log(s, ...r);
+};
+
 const ERAS = [
   { id: "pre-partition", name: "Pre-Partition (1906-1947)", start: 1906, end: 1947 },
   { id: "creation", name: "Creation & Early Years (1947-1958)", start: 1947, end: 1958 },
@@ -9,7 +19,7 @@ const ERAS = [
   { id: "zia-era", name: "Zia ul-Haq Era (1977-1988)", start: 1977, end: 1988 },
   { id: "democracy-returns", name: "Return of Democracy (1988-1999)", start: 1988, end: 1999 },
   { id: "musharraf-era", name: "Musharraf Era (1999-2008)", start: 1999, end: 2008 },
-  { id: "modern-democracy", name: "Modern Democracy (2008-Present)", start: 2008, end: 2025 }
+  { id: "modern-democracy", name: "Modern Democracy (2008-Present)", start: 2008, end: 2026 }
 ];
 
 const EVENTS = [
@@ -92,7 +102,15 @@ const EVENTS = [
   { year: 2018, month: 7, day: 25, era: "modern-democracy", title: "PTI Wins Elections", description: "Pakistan Tehreek-e-Insaf wins general elections. Imran Khan becomes Prime Minister. First cricketer-turned-PM." },
   { year: 2022, month: 4, day: 10, era: "modern-democracy", title: "No-Confidence Vote Against Imran Khan", description: "National Assembly passes no-confidence motion against PM Imran Khan. First PM removed through no-confidence in Pakistan's history. Shehbaz Sharif becomes PM." },
   { year: 2022, month: 6, day: null, era: "modern-democracy", title: "2022 Floods", description: "Catastrophic monsoon flooding affects 33 million people. Over 1,700 dead. One-third of country submerged. $30+ billion in damages. Climate change cited as major factor." },
-  { year: 2023, month: 8, day: 5, era: "modern-democracy", title: "Caretaker Government", description: "Anwaar-ul-Haq Kakar becomes caretaker PM. Elections postponed due to census-based delimitation." }
+  { year: 2023, month: 8, day: 5, era: "modern-democracy", title: "Caretaker Government", description: "Anwaar-ul-Haq Kakar becomes caretaker PM. Elections postponed due to census-based delimitation." },
+  { year: 2024, month: 2, day: 8, era: "modern-democracy", title: "2024 General Election", description: "Elections for the 16th National Assembly, marred by rigging allegations. PML-N and PPP agree to form a coalition government." },
+  { year: 2024, month: 3, day: 3, era: "modern-democracy", title: "Shehbaz Sharif Elected PM Again", description: "National Assembly elects Shehbaz Sharif (PML-N) prime minister for a second term." },
+  { year: 2024, month: 3, day: 9, era: "modern-democracy", title: "Zardari Elected President Again", description: "Asif Ali Zardari (PPP) elected president for a second time, winning 411 votes to Mehmood Khan Achakzai's 181; sworn in on 10 March." },
+  { year: 2024, month: 10, day: 21, era: "modern-democracy", title: "26th Constitutional Amendment", description: "Creates constitutional benches in the superior courts and has a parliamentary committee pick the Chief Justice for a fixed three-year term." },
+  { year: 2025, month: 5, day: 10, era: "modern-democracy", title: "India-Pakistan Conflict and Ceasefire", description: "After India's strikes of 7 May (Operation Sindoor), Pakistan launched Operation Bunyan-um-Marsoos. A full ceasefire took effect on 10 May, announced by US President Trump and confirmed by both governments." },
+  { year: 2025, month: 5, day: null, era: "modern-democracy", title: "Asim Munir Promoted to Field Marshal", description: "Army chief Gen Asim Munir promoted to Field Marshal, the first such elevation since Ayub Khan." },
+  { year: 2025, month: 11, day: 13, era: "modern-democracy", title: "27th Constitutional Amendment", description: "Creates a Federal Constitutional Court and the post of Chief of Defence Forces, held by the army chief." },
+  { year: 2025, month: 12, day: 4, era: "modern-democracy", title: "First Chief of Defence Forces", description: "Field Marshal Asim Munir appointed Pakistan's first Chief of Defence Forces, alongside his role as army chief, for five years; notified 5 December." }
 ];
 
 const LEADERS = {

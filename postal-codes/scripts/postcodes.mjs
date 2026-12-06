@@ -1,5 +1,20 @@
 #!/usr/bin/env node
 
+// Data freshness: merged into every JSON object this script prints (errors excepted).
+const META = {
+  "dataAsOf": "2026-12-06 (6 GPO codes spot-checked; others unverified, pre-2026-10)",
+  "source": "Pakistan Post codes as listed by Zameen.com, Graana and Wikipedia (Pakistan Post's own list was not reachable)",
+  "note": "Spot-checked: Lahore 54000, Islamabad 44000, Multan 60000, Peshawar 25000, Quetta 87300 (was 87000). Karachi GPO is listed as 74000 here, but some sources give 74200."
+};
+const printLine = console.log;
+console.log = (out, ...rest) => {
+  try {
+    const o = JSON.parse(out);
+    if (o && typeof o === "object" && !Array.isArray(o) && !("error" in o)) out = JSON.stringify({ ...o, ...META }, null, 2);
+  } catch {}
+  printLine(out, ...rest);
+};
+
 const POSTAL_CODES = [
   // Punjab — Lahore
   { code: "54000", area: "GPO / Anarkali", city: "Lahore", province: "Punjab" },
@@ -94,7 +109,7 @@ const POSTAL_CODES = [
   { code: "25140", area: "Dalazak Road", city: "Peshawar", province: "KPK" },
 
   // Balochistan — Quetta
-  { code: "87000", area: "GPO", city: "Quetta", province: "Balochistan" },
+  { code: "87300", area: "GPO", city: "Quetta", province: "Balochistan" },
   { code: "87100", area: "Cantt", city: "Quetta", province: "Balochistan" },
   { code: "87300", area: "Satellite Town", city: "Quetta", province: "Balochistan" },
 

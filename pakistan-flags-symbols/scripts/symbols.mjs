@@ -1,5 +1,15 @@
 #!/usr/bin/env node
 
+// Adds dataAsOf/source to every JSON object this script prints.
+const __META = { dataAsOf: "2026-10-25", source: "Government of Pakistan national symbols; static reference" };
+const __log = console.log;
+console.log = (s, ...r) => {
+  if (typeof s === "string" && s.startsWith("{")) {
+    try { return __log(JSON.stringify({ ...JSON.parse(s), ...__META }, null, s.includes("\n") ? 2 : 0)); } catch {}
+  }
+  __log(s, ...r);
+};
+
 const FLAG = {
   name: "Flag of Pakistan",
   adopted: "1947-08-11",

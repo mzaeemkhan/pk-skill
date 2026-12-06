@@ -36,6 +36,7 @@ node scripts/dictionary.mjs random --count 10
 
 ## Limitations
 
+- Static reference compiled 2026-10-25. Every output carries `dataAsOf` and `source`.
 - ~500 common words — not a complete dictionary
 - 12 categories: greetings, numbers, colors, family, food, time, body, animals, household, verbs, phrases, weather
 - Offline only

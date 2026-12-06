@@ -36,6 +36,7 @@ node scripts/emergency.mjs category --type medical
 
 ## Limitations
 
+- **Data date:** Only the NCCIA cybercrime number (1799) was re-verified on 2026-12-06; other numbers date from before Oct 2026. Balochistan Rescue (1199) is marked unverified.
 - Numbers are reference data — some may change without notice
 - City-specific numbers limited to major cities
 - Does not include private hospital emergency numbers

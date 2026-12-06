@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+const DATA_META = {"dataAsOf":"2026-09 (PTCL Flash Fiber, StormFiber); other packages unverified — see lastVerified per entry","source":"ISP websites and press reporting (PTCL Flash Fiber Sep 2026; StormFiber single source)"};
+const withMeta = (o) => (o && typeof o === "object" && !Array.isArray(o) ? { ...o, ...DATA_META } : { data: o, ...DATA_META });
+
 
 const ISPS = [
   {
@@ -221,19 +224,19 @@ const { cmd, flags } = parseArgs(process.argv.slice(2));
 
 switch (cmd) {
   case 'search':
-    console.log(JSON.stringify(searchISP(flags), null, 2));
+    console.log(JSON.stringify(withMeta(searchISP(flags)), null, 2));
     break;
   case 'list':
-    console.log(JSON.stringify(listISPs(flags), null, 2));
+    console.log(JSON.stringify(withMeta(listISPs(flags)), null, 2));
     break;
   case 'packages':
-    console.log(JSON.stringify(packages(flags), null, 2));
+    console.log(JSON.stringify(withMeta(packages(flags)), null, 2));
     break;
   case 'coverage':
-    console.log(JSON.stringify(coverage(flags), null, 2));
+    console.log(JSON.stringify(withMeta(coverage(flags)), null, 2));
     break;
   case 'compare':
-    console.log(JSON.stringify(compare(flags), null, 2));
+    console.log(JSON.stringify(withMeta(compare(flags)), null, 2));
     break;
   default:
     console.error('Usage: isps.mjs <search|list|packages|coverage|compare> [--flags]');

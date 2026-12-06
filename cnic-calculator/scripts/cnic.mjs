@@ -1,5 +1,15 @@
 #!/usr/bin/env node
 
+// Adds dataAsOf/source to every JSON object this script prints.
+const __META = { dataAsOf: "2026-12-06", source: "NADRA CNIC numbering convention (region codes compiled, not officially published); CNIC eligibility at 18 per NADRA (Tribune, Daily Times)" };
+const __log = console.log;
+console.log = (s, ...r) => {
+  if (typeof s === "string" && s.startsWith("{")) {
+    try { return __log(JSON.stringify({ ...JSON.parse(s), ...__META }, null, s.includes("\n") ? 2 : 0)); } catch {}
+  }
+  __log(s, ...r);
+};
+
 const REGIONS = {
   "10": { name: "Chitral", province: "Khyber Pakhtunkhwa" },
   "11": { name: "Lower Dir", province: "Khyber Pakhtunkhwa" },

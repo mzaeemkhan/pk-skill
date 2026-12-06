@@ -1,5 +1,20 @@
 #!/usr/bin/env node
 
+// Data freshness: merged into every JSON object this script prints (errors excepted).
+const META = {
+  "dataAsOf": "unverified (pre-2026-10)",
+  "source": "PBS Census 2023 (province populations); district lists from earlier public sources",
+  "note": "Province populations match PBS 2023 in millions. District counts change as provinces create new districts; check the provincial government for the current list."
+};
+const printLine = console.log;
+console.log = (out, ...rest) => {
+  try {
+    const o = JSON.parse(out);
+    if (o && typeof o === "object" && !Array.isArray(o) && !("error" in o)) out = JSON.stringify({ ...o, ...META }, null, 2);
+  } catch {}
+  printLine(out, ...rest);
+};
+
 const PROVINCES = [
   {
     name: 'Punjab',

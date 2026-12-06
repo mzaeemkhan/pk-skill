@@ -42,5 +42,6 @@ node scripts/symbols.mjs motto
 
 ## Limitations
 
+- Static reference compiled 2026-10-25. Every output carries `dataAsOf` and `source`.
 - Reference data only — all offline
 - Anthem text is romanized transliteration (not official Urdu script rendering)

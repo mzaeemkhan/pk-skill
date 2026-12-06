@@ -36,6 +36,7 @@ node scripts/postcodes.mjs cities
 
 ## Limitations
 
+- **Data date:** Six GPO codes spot-checked 2026-12-06 (Quetta corrected to 87300); the rest are unverified.
 - Offline database of ~150 codes across 30+ cities (not exhaustive)
 - GPO codes for smaller cities; detailed area codes for major cities only
 - Update frequency: manual (postal codes rarely change)

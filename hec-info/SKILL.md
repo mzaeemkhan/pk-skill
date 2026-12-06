@@ -42,6 +42,7 @@ node scripts/hec.mjs disciplines
 
 ## Limitations
 
+- **Data date:** Recognition data predates Oct 2026 and was not re-checked; confirm on hec.gov.pk.
 - Static database of 116 major recognized universities (not all ~260+)
 - Data sourced from hec.gov.pk recognized universities page
 - Does not include degree attestation status or verification

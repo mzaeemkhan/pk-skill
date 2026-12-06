@@ -39,6 +39,7 @@ node scripts/census.mjs compare --a Punjab --b Sindh
 
 ## Limitations
 
+- **Data date:** Province totals checked against PBS 2023 final results (2026-12-06). AJK/GB were not in the PBS census; city figures are approximate.
 - Based on 2023 Digital Census preliminary results
 - District-level data for major districts; some sub-divisions not listed
 - Population figures are approximate (rounded to nearest thousand)

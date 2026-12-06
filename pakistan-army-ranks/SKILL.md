@@ -41,6 +41,7 @@ node scripts/ranks.mjs compare --nato OF-5
 
 ## Limitations
 
+- Data as of 2026-12-06: includes the 2025 Field Marshal promotion and the Chief of Defence Forces post (an appointment, not a rank) created by the 27th Amendment. Every output carries `dataAsOf` and `source`.
 - Static reference data
 - Insignia described in text, not images
 - Offline only

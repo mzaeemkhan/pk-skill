@@ -62,7 +62,7 @@ All commands return JSON with structured reference data.
 
 ## Hard boundaries
 
-- No live company search — requires login at efiling.secp.gov.pk
+- No live company search — requires login at leap.secp.gov.pk (SECP eZfile)
 - No name availability check
 - No filing or payment capability
 - Reference data only — not legal advice

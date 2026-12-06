@@ -1,6 +1,31 @@
 #!/usr/bin/env node
 
+// Data freshness: merged into every JSON object this script prints (errors excepted).
+const META = {
+  "dataAsOf": "2026-12-06",
+  "source": "27th Constitutional Amendment (13 Nov 2025) as reported by Dawn (dawn.com/news/1954889, 1955004); court websites",
+  "note": "Court structure checked 2026-12-06. Bench locations and bar council details are not re-verified. No judges' names are stored except the FCC's first Chief Justice."
+};
+const printLine = console.log;
+console.log = (out, ...rest) => {
+  try {
+    const o = JSON.parse(out);
+    if (o && typeof o === "object" && !Array.isArray(o) && !("error" in o)) out = JSON.stringify({ ...o, ...META }, null, 2);
+  } catch {}
+  printLine(out, ...rest);
+};
+
 const COURTS = [
+  {
+    name: "Federal Constitutional Court",
+    level: "apex",
+    city: "Islamabad",
+    jurisdiction: "Constitutional petitions, interpretation of the Constitution, and disputes between federal and provincial governments",
+    website: null,
+    benches: ["Islamabad"],
+    established: 2025,
+    note: "Created by the 27th Constitutional Amendment, signed into law 13 Nov 2025. First Chief Justice: Justice Aminuddin Khan. Its rulings bind all courts, including the Supreme Court.",
+  },
   {
     name: "Supreme Court of Pakistan",
     level: "apex",
@@ -9,7 +34,7 @@ const COURTS = [
     website: "supremecourt.gov.pk",
     benches: ["Islamabad (Principal Seat)", "Lahore Registry", "Karachi Registry", "Peshawar Registry", "Quetta Registry"],
     established: 1956,
-    note: "Chief Justice heads the judiciary. Hears constitutional petitions, appeals from High Courts.",
+    note: "Hears appeals from High Courts. Since the 27th Amendment (Nov 2025), constitutional petitions and federal-provincial disputes go to the Federal Constitutional Court instead.",
   },
   {
     name: "Federal Shariat Court",
@@ -121,7 +146,8 @@ const BARS = [
 ];
 
 const HIERARCHY = [
-  { level: 1, name: "Supreme Court of Pakistan", description: "Final court of appeal" },
+  { level: 1, name: "Federal Constitutional Court", description: "Constitutional matters (since Nov 2025, 27th Amendment)" },
+  { level: 1, name: "Supreme Court of Pakistan", description: "Final court of appeal in non-constitutional cases" },
   { level: 2, name: "Federal Shariat Court", description: "Islamic law conformity" },
   { level: 2, name: "High Courts (5)", description: "Lahore, Sindh, Islamabad, Peshawar, Balochistan" },
   { level: 3, name: "District & Sessions Courts", description: "Civil and criminal jurisdiction at district level" },

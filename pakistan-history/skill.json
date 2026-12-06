@@ -1,6 +1,6 @@
 {
   "name": "pakistan-history",
-  "description": "Offline Pakistan history — 65+ events 1906–2023, eras, governors-general, presidents, PMs, on-this-day. Use for \"what happened in 1971\", \"list of prime ministers\".",
+  "description": "Offline Pakistan history — 70+ events 1906–2025, eras, governors-general, presidents, PMs, on-this-day. Use for \"what happened in 1971\", \"list of prime ministers\".",
   "profiles": ["lookup"],
-  "frontmatter": "name: pakistan-history\ndescription: \"Offline Pakistan history — 65+ events 1906–2023, eras, governors-general, presidents, PMs, on-this-day. Use for \\\"what happened in 1971\\\", \\\"list of prime ministers\\\".\"\nlicense: MIT\nmetadata:\n  category: reference\n  locale: en-PK\n  phase: v1"
+  "frontmatter": "name: pakistan-history\ndescription: \"Offline Pakistan history — 70+ events 1906–2025, eras, governors-general, presidents, PMs, on-this-day. Use for \\\"what happened in 1971\\\", \\\"list of prime ministers\\\".\"\nlicense: MIT\nmetadata:\n  category: reference\n  locale: en-PK\n  phase: v1"
 }

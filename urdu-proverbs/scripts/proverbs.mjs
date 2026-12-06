@@ -1,5 +1,15 @@
 #!/usr/bin/env node
 
+// Adds dataAsOf/source to every JSON object this script prints.
+const __META = { dataAsOf: "2026-10-25", source: "Compiled Urdu muhavare and kahawatein; static reference" };
+const __log = console.log;
+console.log = (s, ...r) => {
+  if (typeof s === "string" && s.startsWith("{")) {
+    try { return __log(JSON.stringify({ ...JSON.parse(s), ...__META }, null, s.includes("\n") ? 2 : 0)); } catch {}
+  }
+  __log(s, ...r);
+};
+
 const PROVERBS = [
   { romanized:"Neem hakeem khatrae jaan", urdu:"نیم حکیم خطرائے جان", english:"A little knowledge is a dangerous thing", type:"kahawat", category:"wisdom", example:"He tried to fix the wiring himself — neem hakeem khatrae jaan!" },
   { romanized:"Dhobi ka kutta na ghar ka na ghaat ka", urdu:"دھوبی کا کتا نہ گھر کا نہ گھاٹ کا", english:"Belonging to neither place — caught between two worlds", type:"kahawat", category:"fate", example:"After moving abroad, he felt like dhobi ka kutta." },

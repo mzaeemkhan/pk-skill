@@ -1,5 +1,20 @@
 #!/usr/bin/env node
 
+// Data freshness: merged into every JSON object this script prints (errors excepted).
+const META = {
+  "dataAsOf": "unverified (pre-2026-10)",
+  "source": "PEMRA FM licensee listings and station websites (earlier public sources)",
+  "note": "Frequencies and stations were not re-checked on 2026-12-06; FM stations close or change frequency occasionally."
+};
+const printLine = console.log;
+console.log = (out, ...rest) => {
+  try {
+    const o = JSON.parse(out);
+    if (o && typeof o === "object" && !Array.isArray(o) && !("error" in o)) out = JSON.stringify({ ...o, ...META }, null, 2);
+  } catch {}
+  printLine(out, ...rest);
+};
+
 const STATIONS = [
   { name: "FM 101", frequency: "101.0", city: "Islamabad", network: "Radio Pakistan", category: "news" },
   { name: "FM 101", frequency: "101.0", city: "Lahore", network: "Radio Pakistan", category: "news" },

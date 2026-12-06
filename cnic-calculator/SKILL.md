@@ -39,6 +39,7 @@ node scripts/cnic.mjs age --dob 2008-05-15
 
 ## Limitations
 
+- Region codes are a compiled convention (NADRA does not publish them); CNIC eligibility at 18 rechecked 2026-12-06. Every output carries `dataAsOf` and `source`.
 - CNIC does NOT encode date of birth — only region, sequence, and gender
 - Region codes cover ~60 major areas; smaller tehsils may not be mapped
 - Offline only — no NADRA verification

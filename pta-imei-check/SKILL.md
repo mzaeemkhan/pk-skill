@@ -33,6 +33,7 @@ node scripts/imei.mjs info
 
 ## Limitations
 
+- **Data date:** duty ranges were written before Oct 2026 and are marked `estimate: true`. FY2026-27 duties changed (regulatory duty reportedly cut ~20% under SRO 1064(I)/2026) and the total depends on sales tax, handset levy and CNIC vs passport registration. Use the DIRBS calculator for exact amounts.
 - DIRBS portal (dirbs.pta.gov.pk) uses Google reCAPTCHA — cannot be automated
 - `check` command provides guidance to check manually on DIRBS portal
 - `validate` is fully offline — Luhn algorithm + TAC manufacturer lookup

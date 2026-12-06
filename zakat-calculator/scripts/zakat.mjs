@@ -1,8 +1,27 @@
 #!/usr/bin/env node
 
+// Freshness metadata merged into every JSON object this script prints.
+const META = {
+  "dataAsOf": "2026-12-05 (gold Rs 401,936/tola, silver Rs 5,108/tola)",
+  "source": [
+    "https://brecorder.com/news/40452203/gold-price-per-tola-gains-rs14500-in-pakistan"
+  ],
+  "note": "Nisab uses these reference rates. Gold and silver move daily: for an exact figure use today's rate (gold-prices skill or a local sarafa)."
+};
+{
+  const log = console.log;
+  console.log = (s, ...r) => {
+    if (typeof s === "string" && s.trimStart().startsWith("{")) {
+      try { s = JSON.stringify({ ...JSON.parse(s), ...META }, null, 2); } catch {}
+    }
+    log(s, ...r);
+  };
+}
+
+
 // Reference rates per tola (PKR) — verify against current market before decisions
-const GOLD_RATE_PER_TOLA = 245000; // ~PKR 245,000/tola (approximate mid-2026)
-const SILVER_RATE_PER_TOLA = 3000;  // ~PKR 3,000/tola (approximate mid-2026)
+const GOLD_RATE_PER_TOLA = 401936; // 24K, Business Recorder close 5 Dec 2026
+const SILVER_RATE_PER_TOLA = 5108;  // Business Recorder 5 Dec 2026
 
 const GOLD_NISAB_TOLA = 7.5;    // 87.48 grams
 const SILVER_NISAB_TOLA = 52.5; // 612.36 grams

@@ -1,5 +1,25 @@
 #!/usr/bin/env node
 
+// Freshness metadata merged into every JSON object this script prints.
+const META = {
+  "dataAsOf": "2026-12-06 (government Hajj scheme cost); private package, Umrah and exchange-rate figures unverified (pre-2026-10)",
+  "source": [
+    "https://www.arabnews.pk/node/2654082/pakistan",
+    "https://propakistani.pk/2026/06/08/govt-spent-rs-139-16-billion-on-hajj-2026/",
+    "https://mora.gov.pk"
+  ]
+};
+{
+  const log = console.log;
+  console.log = (s, ...r) => {
+    if (typeof s === "string" && s.trimStart().startsWith("{")) {
+      try { s = JSON.stringify({ ...JSON.parse(s), ...META }, null, 2); } catch {}
+    }
+    log(s, ...r);
+  };
+}
+
+
 const HAJJ_STEPS = [
   { day:"8 Dhul Hijjah (Yawm al-Tarwiyah)", step:1, title:"Enter Ihram", detail:"Put on Ihram from your accommodation in Makkah. Make niyyah for Hajj. Recite Talbiyah: 'Labbayk Allahumma labbayk, labbayka la sharika laka labbayk. Innal hamda wan-ni'mata laka wal-mulk, la sharika lak.' Proceed to Mina." },
   { day:"8 Dhul Hijjah", step:2, title:"Stay in Mina", detail:"Arrive in Mina before Dhuhr. Pray Dhuhr, Asr, Maghrib, Isha (shortened but not combined) and Fajr of 9th. Spend the night in Mina." },
@@ -77,7 +97,7 @@ const CHECKLIST = {
 };
 
 const COSTS = {
-  economy: { label:"Economy / Government Scheme", hajj:"PKR 1,100,000 - 1,400,000", umrah:"PKR 150,000 - 250,000", notes:"Government Hajj scheme (balloting). Basic 4-star shared accommodation. Group transport. Includes visa, flight, accommodation, food, transport, Qurbani." },
+  economy: { label:"Economy / Government Scheme", hajj:"PKR 1,200,000 (Govt scheme 2027, 40-day package; 2026 was PKR 1,150,000 long / 1,200,000 short)", umrah:"PKR 150,000 - 250,000", notes:"Government Hajj scheme (balloting). Basic 4-star shared accommodation. Group transport. Includes visa, flight, accommodation, food, transport, Qurbani." },
   standard: { label:"Standard Private", hajj:"PKR 1,500,000 - 2,500,000", umrah:"PKR 250,000 - 450,000", notes:"Private tour operators. 4-5 star hotel, closer to Haram. Semi-private transport. Better food arrangements. More flexibility." },
   premium: { label:"Premium / VIP", hajj:"PKR 3,000,000 - 7,000,000+", umrah:"PKR 500,000 - 1,200,000+", notes:"5-star hotels adjacent to Haram (Hilton, Fairmont, Clock Tower). Private transport. Premium tents in Mina. Personalized service. Some packages include Madinah luxury stay." }
 };

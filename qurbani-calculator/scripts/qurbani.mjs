@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+const DATA_META = {"dataAsOf":"2026-10-25 (Eid 2026 price ranges; older entries are v1 estimates, see lastVerified per entry)","source":"Eid ul Adha 2026 press reporting on animal prices; Hanafi rules from standard fiqh references"};
+const withMeta = (o) => (o && typeof o === "object" && !Array.isArray(o) ? { ...o, ...DATA_META } : { data: o, ...DATA_META });
+
 
 const ANIMALS = [
   { name: 'goat', shares: 1, minAge: '1 year', meatYield: 0.45, description: 'Bakra/Bakri — 1 share per animal' },
@@ -152,22 +155,22 @@ const { cmd, flags } = parseArgs(process.argv.slice(2));
 
 switch (cmd) {
   case 'calculate':
-    console.log(JSON.stringify(calculate(flags), null, 2));
+    console.log(JSON.stringify(withMeta(calculate(flags)), null, 2));
     break;
   case 'animals':
-    console.log(JSON.stringify({ animals: ANIMALS }, null, 2));
+    console.log(JSON.stringify(withMeta({ animals: ANIMALS }), null, 2));
     break;
   case 'rules':
-    console.log(JSON.stringify({ fiqh: 'Hanafi', rules: RULES }, null, 2));
+    console.log(JSON.stringify(withMeta({ fiqh: 'Hanafi', rules: RULES }), null, 2));
     break;
   case 'prices':
-    console.log(JSON.stringify(prices(flags), null, 2));
+    console.log(JSON.stringify(withMeta(prices(flags)), null, 2));
     break;
   case 'distribution':
-    console.log(JSON.stringify(DISTRIBUTION, null, 2));
+    console.log(JSON.stringify(withMeta(DISTRIBUTION), null, 2));
     break;
   case 'checklist':
-    console.log(JSON.stringify({ checklist: CHECKLIST }, null, 2));
+    console.log(JSON.stringify(withMeta({ checklist: CHECKLIST }), null, 2));
     break;
   default:
     console.error('Usage: qurbani.mjs <calculate|animals|rules|prices|distribution|checklist> [--flags]');

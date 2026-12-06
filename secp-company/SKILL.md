@@ -39,7 +39,8 @@ node scripts/secp.mjs forms
 
 ## Limitations
 
-- Offline reference data only — SECP company search requires login at efiling.secp.gov.pk
+- **Data date:** fee table written before Oct 2026. Only the first slab (Rs 1,000 online for capital up to Rs 100,000) was confirmed in Dec 2026 (Jan 2026 reporting of the revised Seventh Schedule); SECP's site blocks scripted access, so higher slabs are estimates. Point users to SECP's incorporation fee calculator.
+- Offline reference data only — SECP company search requires login at leap.secp.gov.pk (SECP eZfile)
 - No live company lookup or name availability check
 - Fees and requirements may change — verify at secp.gov.pk before filing
 - No filing or submission capability

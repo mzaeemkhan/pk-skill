@@ -1,5 +1,26 @@
 #!/usr/bin/env node
 
+// Freshness metadata merged into every JSON object this script prints.
+const META = {
+  "dataAsOf": "unverified (pre-2026-10)",
+  "estimate": true,
+  "source": [
+    "https://excise.punjab.gov.pk",
+    "https://excise.gos.pk"
+  ],
+  "note": "Token tax rates were not confirmed against Punjab or Sindh Excise for FY2025-26: public sources conflict (flat CC rates vs a percentage of invoice value). Treat amounts as estimates and confirm with the provincial Excise department."
+};
+{
+  const log = console.log;
+  console.log = (s, ...r) => {
+    if (typeof s === "string" && s.trimStart().startsWith("{")) {
+      try { s = JSON.stringify({ ...JSON.parse(s), ...META }, null, 2); } catch {}
+    }
+    log(s, ...r);
+  };
+}
+
+
 const TAX_SLABS = {
   punjab: {
     name: "Punjab",

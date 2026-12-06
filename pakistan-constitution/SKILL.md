@@ -45,6 +45,7 @@ node scripts/constitution.mjs parts
 
 ## Limitations
 
+- Data as of 2026-12-06: amendments up to the 27th (13 Nov 2025). A 28th Amendment bill was submitted to the Senate in May 2026 but had not been confirmed as passed. Every output carries `dataAsOf` and `source`.
 - Summarized text for most articles; full text for fundamental rights
 - Amendments summarized, not full legal text
 - Offline only — static reference data

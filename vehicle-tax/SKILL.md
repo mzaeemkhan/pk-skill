@@ -36,6 +36,7 @@ node scripts/vehicletax.mjs slabs --province punjab
 
 ## Limitations
 
+- **Data date:** unverified, written before Oct 2026. A Dec 2026 check found conflicting public reports for Punjab FY2025-26 (flat CC rates vs a percentage of invoice value) and no official table; all amounts are estimates (`estimate: true` in output). Confirm with Punjab/Sindh Excise.
 - Rates are approximate and based on publicly available schedules
 - Actual tax may vary based on vehicle make, model, and registration date
 - Does not cover commercial vehicle special rates

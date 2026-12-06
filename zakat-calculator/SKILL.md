@@ -33,6 +33,7 @@ node scripts/zakat.mjs rates
 
 ## Limitations
 
+- **Data date:** reference rates gold Rs 401,936/tola and silver Rs 5,108/tola, from Business Recorder on 5 Dec 2026. Rates move daily; for an exact nisab, use today's rate (gold-prices skill).
 - Gold/silver rates are hardcoded reference values — verify current market rate before making decisions
 - Zakat calculation follows Hanafi fiqh (most common in Pakistan)
 - Does not cover zakat on livestock, agricultural produce, or business inventory separately

@@ -1,5 +1,24 @@
 #!/usr/bin/env node
 
+// Freshness metadata merged into every JSON object this script prints.
+const META = {
+  "dataAsOf": "unverified (pre-2026-10); IMEI validation logic is not date-dependent",
+  "source": [
+    "https://dirbs.pta.gov.pk/",
+    "https://www.fbr.gov.pk"
+  ]
+};
+{
+  const log = console.log;
+  console.log = (s, ...r) => {
+    if (typeof s === "string" && s.trimStart().startsWith("{")) {
+      try { s = JSON.stringify({ ...JSON.parse(s), ...META }, null, 2); } catch {}
+    }
+    log(s, ...r);
+  };
+}
+
+
 // PTA IMEI validation — Luhn check, manufacturer ID, DIRBS guidance
 
 // TAC (Type Allocation Code) prefixes for manufacturer identification
@@ -173,7 +192,8 @@ function registrationInfo() {
       importedDevices: {
         description: "Devices imported or purchased abroad beyond passport allowance",
         fee: "Varies by device value — typically PKR 500 to PKR 50,000+",
-        note: "Higher-value phones (iPhone, Samsung flagship) attract higher duty",
+        note: "Higher-value phones (iPhone, Samsung flagship) attract higher duty. dutyRanges are estimates: FY2026-27 rates changed (SRO 1064(I)/2026 reportedly cut regulatory duty ~20%; total also depends on sales tax, handset levy and whether you register on CNIC or passport). Use the DIRBS calculator for the exact amount.",
+        estimate: true,
         dutyRanges: [
           { category: "Phones up to $30", duty: "PKR 550" },
           { category: "Phones $30-$100", duty: "PKR 2,680" },

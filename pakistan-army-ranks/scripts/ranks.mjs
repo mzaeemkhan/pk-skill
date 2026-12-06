@@ -1,5 +1,15 @@
 #!/usr/bin/env node
 
+// Adds dataAsOf/source to every JSON object this script prints.
+const __META = { dataAsOf: "2026-12-06", source: "Pakistan Armed Forces rank structure (ISPR); 2025 Field Marshal and Chief of Defence Forces changes from Dawn and Geo" };
+const __log = console.log;
+console.log = (s, ...r) => {
+  if (typeof s === "string" && s.startsWith("{")) {
+    try { return __log(JSON.stringify({ ...JSON.parse(s), ...__META }, null, s.includes("\n") ? 2 : 0)); } catch {}
+  }
+  __log(s, ...r);
+};
+
 const RANKS = [
   // Enlisted — Army
   { branch: 'army', category: 'enlisted', nato: 'OR-1', rank: 'Sepoy', equivalent_navy: 'Sailor', equivalent_af: 'Airman', insignia: 'No insignia' },
@@ -21,7 +31,7 @@ const RANKS = [
   { branch: 'army', category: 'officer', nato: 'OF-7', rank: 'Major General', equivalent_navy: 'Rear Admiral', equivalent_af: 'Air Vice-Marshal', insignia: 'Crossed sword and baton, one star' },
   { branch: 'army', category: 'officer', nato: 'OF-8', rank: 'Lieutenant General', equivalent_navy: 'Vice Admiral', equivalent_af: 'Air Marshal', insignia: 'Crossed sword and baton, crescent' },
   { branch: 'army', category: 'officer', nato: 'OF-9', rank: 'General', equivalent_navy: 'Admiral', equivalent_af: 'Air Chief Marshal', insignia: 'Crossed sword and baton, crescent and star' },
-  { branch: 'army', category: 'officer', nato: 'OF-10', rank: 'Field Marshal', equivalent_navy: 'Admiral of the Fleet', equivalent_af: 'Marshal of the Air Force', insignia: 'National emblem with crossed batons in wreath. Highest rank — awarded only once (Ayub Khan, 1965)' },
+  { branch: 'army', category: 'officer', nato: 'OF-10', rank: 'Field Marshal', equivalent_navy: 'Admiral of the Fleet', equivalent_af: 'Marshal of the Air Force', insignia: 'National emblem with crossed batons in wreath. Highest rank — conferred twice: Ayub Khan (1959) and Asim Munir (May 2025). Since December 2025 the army chief also holds the new post of Chief of Defence Forces (27th Amendment); that is an appointment, not a rank.' },
 
   // Navy
   { branch: 'navy', category: 'enlisted', nato: 'OR-1', rank: 'Sailor', insignia: 'No insignia' },

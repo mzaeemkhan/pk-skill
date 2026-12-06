@@ -42,6 +42,7 @@ node scripts/phonecodes.mjs list --province punjab
 
 ## Limitations
 
+- **Data date:** Data predates Oct 2026 and is not re-verified. PTCL–Telenor merger approved by CCP (Oct 2025) but not confirmed complete.
 - Offline database — codes rarely change but some newer exchanges may be missing
 - 100+ cities covered, remote areas may have shared codes
 - Mobile prefixes cover all 5 operators (Jazz, Telenor, Zong, Ufone, SCOM)

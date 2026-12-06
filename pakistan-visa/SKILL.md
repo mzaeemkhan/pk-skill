@@ -45,6 +45,7 @@ node scripts/visa.mjs region --name "middle-east"
 
 ## Limitations
 
+- **Data date:** 10 popular destinations (UAE, Saudi Arabia, Turkey, Malaysia, Thailand, Azerbaijan, Sri Lanka, Qatar, UK, USA) checked 2026-12-06 and carry a `checked` date; `confirmed: false` marks single-source or conflicting changes (Qatar suspension, Sri Lanka free ETA). Other countries are older, unverified data.
 - Offline data — visa policies change frequently, verify with embassy before travel
 - 100+ countries covered, not exhaustive
 - General requirements only — specific document lists may vary

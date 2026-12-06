@@ -36,6 +36,7 @@ node scripts/urdu.mjs numerals --value 2026
 
 ## Limitations
 
+- Static rules compiled 2026-10-25. Every output carries `dataAsOf` and `source`.
 - Transliteration is character-level mapping, not linguistic — complex words may not be perfectly rendered
 - No spell checking
 - No Nastaliq font rendering (terminal dependent)

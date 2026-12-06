@@ -45,5 +45,6 @@ node scripts/hajjumrah.mjs faq
 
 ## Limitations
 
+- **Data date:** government Hajj scheme cost checked 2026-12-06 (2027 long package Rs 1,200,000 per Arab News; 2026 was Rs 1.15M long / Rs 1.2M short). Private package, Umrah and SAR rate ranges are older estimates; confirm with the Ministry of Religious Affairs or the operator.
 - Offline curated reference — costs are estimates and change yearly
 - Consult a qualified scholar for fiqh rulings specific to your situation

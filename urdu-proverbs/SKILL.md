@@ -36,5 +36,6 @@ node scripts/proverbs.mjs categories
 
 ## Limitations
 
+- Static reference compiled 2026-10-25. Every output carries `dataAsOf` and `source`.
 - Offline curated collection
 - Transliterations are approximate — Urdu phonetics don't map exactly to Roman

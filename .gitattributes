@@ -1,0 +1,4 @@
+# LF everywhere, including Windows checkouts: CRLF made scripted edits silently match nothing.
+* text=auto eol=lf
+*.png binary
+*.jpg binary

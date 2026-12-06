@@ -1,5 +1,20 @@
 #!/usr/bin/env node
 
+// Data freshness: merged into every JSON object this script prints (errors excepted).
+const META = {
+  "dataAsOf": "unverified (pre-2026-10)",
+  "source": "PTA numbering plan and operator listings (earlier public sources)",
+  "note": "PTCL's acquisition of Telenor Pakistan got conditional Competition Commission approval in Oct 2025; completion was not confirmed as of 2026-12-06, so Telenor is still listed under its own name. Number portability means a prefix no longer guarantees the current network."
+};
+const printLine = console.log;
+console.log = (out, ...rest) => {
+  try {
+    const o = JSON.parse(out);
+    if (o && typeof o === "object" && !Array.isArray(o) && !("error" in o)) out = JSON.stringify({ ...o, ...META }, null, 2);
+  } catch {}
+  printLine(out, ...rest);
+};
+
 const CITIES = [
   // Punjab
   { city: 'Lahore', code: '042', province: 'Punjab' },

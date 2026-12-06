@@ -320,7 +320,8 @@
       "--cnic",
       "42201-1234567-1"
     ],
-    "live": false
+    "live": false,
+    "piiExpected": true
   },
   "vehicle-tax": {
     "script": "scripts/vehicletax.mjs",

@@ -1,5 +1,26 @@
 #!/usr/bin/env node
 
+// Freshness metadata merged into every JSON object this script prints.
+const META = {
+  "dataAsOf": "unverified (pre-2026-10); lowest fee slab (Rs 1,000 online, capital up to Rs 100,000) matches Jan 2026 reporting",
+  "estimate": true,
+  "source": [
+    "https://www.secp.gov.pk/company-formation/fee-calculator/company-incorporation-fee-calculator",
+    "https://www.secp.gov.pk/company-formation/fee-calculator/schedule-of-feesixth-schedule/"
+  ],
+  "note": "Fees above the first slab are not confirmed against SECP's Seventh Schedule; use SECP's fee calculator for the exact amount."
+};
+{
+  const log = console.log;
+  console.log = (s, ...r) => {
+    if (typeof s === "string" && s.trimStart().startsWith("{")) {
+      try { s = JSON.stringify({ ...JSON.parse(s), ...META }, null, 2); } catch {}
+    }
+    log(s, ...r);
+  };
+}
+
+
 const COMPANY_TYPES = [
   {
     type: "Private Limited Company",
@@ -139,7 +160,8 @@ const TIMELINE = {
   ntniRegistration: "1-2 weeks post-incorporation",
   bankAccount: "After NTN and incorporation certificate",
   totalEstimate: "2-4 weeks end-to-end",
-  onlineFiling: "https://efiling.secp.gov.pk/eServices/",
+  onlineFiling: "https://leap.secp.gov.pk/",
+  onlineFilingNote: "SECP's eZfile portal (LEAP programme) replaced eServices; the old efiling.secp.gov.pk host no longer resolves. Legacy eServices: https://eservices.secp.gov.pk/",
 };
 
 const args = process.argv.slice(2);
@@ -154,7 +176,7 @@ if (cmd === "info") {
   console.log(JSON.stringify({
     companyTypes: COMPANY_TYPES,
     timeline: TIMELINE,
-    note: "Company search requires login at efiling.secp.gov.pk. This is reference data only.",
+    note: "Company search requires login at leap.secp.gov.pk (SECP eZfile). This is reference data only.",
   }, null, 2));
 } else if (cmd === "fees") {
   console.log(JSON.stringify({
@@ -183,8 +205,8 @@ if (cmd === "info") {
 } else if (cmd === "forms") {
   console.log(JSON.stringify({ forms: KEY_FORMS }, null, 2));
 } else if (cmd === "search") {
-  console.error("SECP company search requires login at https://efiling.secp.gov.pk/eServices/");
-  console.error("Name availability check: https://efiling.secp.gov.pk/eServices/ → Name Reservation");
+  console.error("SECP company search requires login at https://leap.secp.gov.pk/ (SECP eZfile)");
+  console.error("Name availability check: https://leap.secp.gov.pk/ → Name Reservation");
   console.error("No public API available.");
   process.exit(1);
 } else {

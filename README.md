@@ -304,6 +304,14 @@ GitHub Actions runs offline checks on every push/PR touching scripts, and the fu
 
 The smoke test also fails any output containing a CNIC- or mobile-number-shaped value (cnic-calculator is exempt: its output is CNICs by design). A weekly **Link check** workflow opens a "Dead links" issue for 404s and DNS failures.
 
+## What it runs, sends and fetches
+
+- **Runs:** each skill tells the agent to run its own Node.js script (`<skill>/scripts/*.mjs`) with `node`. Nothing runs automatically: there are no hooks, no MCP servers and no package installs (`npx`/`uvx`).
+- **Fetches:** scripts make read-only HTTP GET or search requests to public sources for the data you asked about, such as Pakistan Railways, PAA, OGRA, SBP, PSX, the electricity distribution companies (LESCO, IESCO, K-Electric and others), Open-Meteo, USGS, Aladhan, OpenStreetMap (Nominatim, Overpass, OSRM), Pakistani news sites and listing sites (Zameen, OLX, PakWheels, Daraz). The full host list is in the scripts; `node scripts/links.mjs` prints and checks every URL.
+- **Sends:** only the query parameters a lookup needs (for example a city name, a train number, or a bill reference number you typed for the utility-bill lookup, which goes only to that company's billing site). No analytics, telemetry or accounts, and nothing is sent to the author or any server of ours.
+- **Stores:** hadith-search caches downloaded hadith collections in your system temp folder (`pk-skill-hadith`). No other skill writes files.
+- Offline skills (CNIC, zakat, nikah, tax and electricity calculators, holidays, phone codes and similar) make no network requests.
+
 ## License
 
 MIT

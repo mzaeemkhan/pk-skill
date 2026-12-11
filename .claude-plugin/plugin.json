@@ -8,6 +8,7 @@
   "homepage": "https://github.com/mzaeemkhan/pk-skill",
   "repository": "https://github.com/mzaeemkhan/pk-skill",
   "license": "MIT",
+  "icon": "./icon.svg",
   "skills": [
     "./pakistan-railways",
     "./bookme-search",

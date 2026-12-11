@@ -8,6 +8,14 @@ Supports Claude Code, Codex, OpenCode, and other coding agents.
 
 ## Installation
 
+Claude Code (2.1.275 or later):
+
+```
+/plugin install pk-skill --marketplace mzaeemkhan/pk-skill
+```
+
+Other agents:
+
 ```bash
 # Install all skills
 npx --yes skills add mzaeemkhan/pk-skill --all -g

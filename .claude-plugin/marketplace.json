@@ -1,5 +1,6 @@
 {
   "name": "pk-skill",
+  "description": "Pakistan daily-life skills for coding agents: transport, utility bills, weather, prayer times, finance, shopping, Urdu and more",
   "owner": {
     "name": "mzaeemkhan"
   },

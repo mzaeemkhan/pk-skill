@@ -68,22 +68,30 @@ async function source(key, limit = 20) {
   console.log(JSON.stringify({ source: SOURCES[key].name, items: items.slice(0, limit) }, null, 2));
 }
 
-async function search(keyword, limit = 20) {
+// Whole-word match, so "PTI" no longer matches "corruption" or "encryption".
+function wordMatcher(keyword) {
+  const escaped = keyword.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
+  return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "iu");
+}
+
+async function search(keyword, limit = 20, days = 0) {
   const results = await Promise.allSettled(
     Object.keys(SOURCES).map(k => fetchSource(k))
   );
   const all = [];
-  const kw = keyword.toLowerCase();
+  const errors = [];
+  const re = wordMatcher(keyword);
+  const cutoff = days > 0 ? Date.now() - days * 86400000 : 0;
   for (const r of results) {
-    if (r.status === "fulfilled") {
-      all.push(...r.value.filter(item =>
-        item.title.toLowerCase().includes(kw) ||
-        item.description.toLowerCase().includes(kw)
-      ));
-    }
+    if (r.status !== "fulfilled") { errors.push(r.reason.message); continue; }
+    all.push(...r.value.filter(item =>
+      (re.test(item.title) || re.test(item.description)) &&
+      // Undated items are kept; some feeds (The News) serve year-old items, so --days drops them.
+      (!cutoff || !item.pubDate || new Date(item.pubDate).getTime() >= cutoff)
+    ));
   }
   all.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
-  console.log(JSON.stringify({ keyword, matches: all.length, results: all.slice(0, limit) }, null, 2));
+  console.log(JSON.stringify({ keyword, days: days || null, matches: all.length, results: all.slice(0, limit), errors }, null, 2));
 }
 
 function showSources() {
@@ -109,7 +117,7 @@ if (cmd === "headlines") {
 } else if (cmd === "search") {
   const kw = getFlag("keyword", args[1]);
   if (!kw) { console.error("Usage: news.mjs search --keyword politics"); process.exit(1); }
-  search(kw, parseInt(getFlag("limit", "20"))).catch(e => { console.error(e.message); process.exit(1); });
+  search(kw, parseInt(getFlag("limit", "20")), parseInt(getFlag("days", "0"))).catch(e => { console.error(e.message); process.exit(1); });
 } else if (cmd === "sources") {
   showSources();
 } else {

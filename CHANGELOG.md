@@ -3,6 +3,14 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
+## [2.1.1] - 2026-12-15
+
+### Fixed
+- pakistan-news: `search` matched substrings, so `PTI` also matched "corruption", "encryption" and "disruptions" (4 of 7 results were false). It now matches whole words, case-insensitive; multi-word phrases still work.
+
+### Added
+- pakistan-news: `search --days N` drops items older than N days (The News feed was serving items a year old). `search` now reports feeds that failed to load in `errors`, as `headlines` already did.
+
 ## [2.1.0] - 2026-12-06
 
 ### Added

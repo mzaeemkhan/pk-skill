@@ -24,7 +24,7 @@ node scripts/news.mjs headlines [--limit 20]
 node scripts/news.mjs source --name dawn [--limit 20]
 
 # Search headlines by keyword
-node scripts/news.mjs search --keyword economy [--limit 20]
+node scripts/news.mjs search --keyword economy [--limit 20] [--days 7]   # whole-word, case-insensitive; --days drops older items (The News feed can be a year stale)
 
 # List available sources
 node scripts/news.mjs sources

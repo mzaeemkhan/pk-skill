@@ -3,6 +3,16 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
+## [2.1.1] - 2026-12-15
+
+### Fixed
+- pakistan-news: `search` matched substrings, so `PTI` also matched "corruption", "encryption" and "disruptions" (4 of 7 results were false). It now matches whole words, case-insensitive; multi-word phrases still work.
+
+### Added
+- pakistan-news: `search --days N` drops items older than N days (The News feed was serving items a year old); items with a missing or unparseable date are kept, and a value that is not a positive number is an error. `search` now reports feeds that failed to load in `errors`, as `headlines` already did, and every error names its outlet (`Dawn: fetch failed`).
+- pakistan-news: `search` rejects an empty keyword.
+- `pakistan-news/scripts/news.test.mjs`: offline tests for whole-word matching and `--days`, run by `node --test` on every push and pull request.
+
 ## [2.1.0] - 2026-12-06
 
 ### Added
@@ -150,6 +160,7 @@ Fixes from an agent-experience audit (7 agents, 14 real requests: 14/14 routed t
 - drap-drugs placeholder (not functional)
 - `.claude-plugin/plugin.json` manifest for `npx skills add` installation
 
+[2.1.1]: https://github.com/mzaeemkhan/pk-skill/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/mzaeemkhan/pk-skill/compare/v2.0.8...v2.1.0
 [2.0.8]: https://github.com/mzaeemkhan/pk-skill/compare/v2.0.7...v2.0.8
 [2.0.7]: https://github.com/mzaeemkhan/pk-skill/compare/v2.0.6...v2.0.7

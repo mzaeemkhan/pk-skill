@@ -42,7 +42,7 @@ node scripts/news.mjs search --keyword economy --limit 10
 node scripts/news.mjs search --keyword PTI --days 7
 ```
 
-Searches title and description across all sources. Case-insensitive, whole words only (`PTI` does not match "corruption"). `--days N` drops items older than N days: some feeds (The News) can serve year-old items. Feeds that failed to load are listed in `errors`.
+Searches title and description across all sources. Case-insensitive, whole words only (`PTI` does not match "corruption"). `--days N` (a positive number) drops items older than N days; items with no readable date are kept. Some feeds (The News) can serve year-old items. Feeds that failed to load are listed in `errors`, each prefixed with the outlet's name.
 
 ### 4. List sources
 

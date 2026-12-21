@@ -1,6 +1,6 @@
 ---
 name: fuel-prices
-description: "Offline OGRA petrol, diesel, kerosene, LDO price table with history — may lag the latest fortnightly revision. Use for \"petrol price\", \"diesel rate per litre\"."
+description: "OGRA petrol, diesel, kerosene, LDO prices: a verified price table with its date, plus a live check of OGRA's newest daily notification and PDF links (latest). Use for \"petrol price\", \"diesel rate per litre\"."
 license: MIT
 metadata:
   category: finance
@@ -17,6 +17,9 @@ Pakistan petroleum fuel prices from OGRA (Oil and Gas Regulatory Authority).
 Run these from this skill's base directory (cd there first); script paths are relative to it.
 
 ```bash
+# Is there a newer OGRA price than the bundled one? (live: latest notification date + PDFs)
+node scripts/fuel.mjs latest
+
 # Current fuel prices
 node scripts/fuel.mjs current
 
@@ -36,9 +39,7 @@ node scripts/fuel.mjs fuels
 
 ## Limitations
 
-- **Data date:** current petrol (Rs 313) and HSD (Rs 341) verified 2026-12-06 from OGRA's 4 Dec 2026 notification (reported by The Nation). Older history entries could not be matched to OGRA notifications and are marked `verified: false`. Prices now change every few days; OGRA publishes them daily at ogra.org.pk.
-- Prices updated fortnightly by government notification
-- OGRA website may be unreachable (Cloudflare) — falls back to offline dataset
-- Offline data has a lastUpdated date; prices may have changed since
-- National average prices only (district-wise pump prices vary slightly)
-- No CNG or LPG prices (separate OGRA notifications)
+- **Bundled prices:** petrol Rs 313 and HSD Rs 341 from OGRA's 4 Dec 2026 notification (reported by The Nation, verified 2026-12-06). Older history entries could not be matched to OGRA and are marked `verified: false`.
+- **OGRA now publishes prices daily**, so the bundled table goes stale within days. Run `latest` first: it reads OGRA's page live and says whether a newer notification exists (`bundledPricesStale`), with each oil company's latest PDF. If it does, quote the bundled price as "as of 4 Dec" and give the user PSO's PDF or ogra.org.pk.
+- `latest` gives dates and PDF links only: the PDFs use embedded-font text and district-wise tables, so prices aren't extracted from them.
+- District-wise pump prices vary slightly from the national figure. No CNG or LPG prices.

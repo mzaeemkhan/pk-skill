@@ -140,6 +140,45 @@ function compareFuel(fuelKey) {
   };
 }
 
+// Live: OGRA publishes each oil company's district-wise prices daily as PDFs. Prices inside the
+// PDFs use CID fonts and huge district tables, so we read only the dates and links (reliable),
+// and say whether the bundled prices are older than OGRA's latest notification.
+const OGRA_PAGE = "https://www.ogra.org.pk/district-pump-wise-oil-prices-2";
+
+async function latestNotices() {
+  const opts = { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36" } };
+  let res;
+  try { res = await fetch(OGRA_PAGE, { ...opts, signal: AbortSignal.timeout(45000) }); }
+  catch { await new Promise((r) => setTimeout(r, 2000)); res = await fetch(OGRA_PAGE, { ...opts, signal: AbortSignal.timeout(45000) }); }
+  if (!res.ok) throw new Error(`OGRA page HTTP ${res.status}`);
+  const html = await res.text();
+  const sections = html.matchAll(/([^<>]{3,90}?)\s*<\/a>\s*<div class="accor-cont-drop">\s*<ul class="download-list">([\s\S]*?)<\/ul>/g);
+  const companies = [];
+  for (const [, name, list] of sections) {
+    const m = list.match(/Prices Effective Dated ([A-Z][a-z]+ \d{1,2}, \d{4})<\/p>[\s\S]*?href="([^"]+)"/);
+    if (!m) continue;
+    const date = new Date(`${m[1]} UTC`);
+    if (isNaN(date)) continue;
+    companies.push({ company: name.trim(), effective: date.toISOString().slice(0, 10), pdf: m[2] });
+  }
+  if (!companies.length) throw new Error("No price notifications found on OGRA's page (layout may have changed)");
+  companies.sort((a, b) => b.effective.localeCompare(a.effective) || a.company.localeCompare(b.company));
+  const newest = companies[0].effective;
+  const bundled = PRICE_HISTORY[0].effective;
+  const pso = companies.find((c) => /Pakistan State Oil/i.test(c.company));
+  return {
+    latestNotification: newest,
+    bundledPricesEffective: bundled,
+    bundledPricesStale: newest > bundled,
+    note: newest > bundled
+      ? `OGRA has published prices up to ${newest}; the bundled prices (current command) are from ${bundled}. Give the user the latest PDF (PSO's below) or ogra.org.pk for today's price.`
+      : `Bundled prices (${bundled}) are as new as OGRA's latest notification.`,
+    psoLatestPdf: pso ? pso.pdf : null,
+    companies,
+    source: OGRA_PAGE,
+  };
+}
+
 // CLI
 const args = process.argv.slice(2);
 const cmd = args[0];
@@ -158,8 +197,13 @@ if (cmd === "current") {
   console.log(JSON.stringify(compareFuel(fuel), null, 2));
 } else if (cmd === "fuels") {
   console.log(JSON.stringify({ fuels: Object.entries(FUEL_TYPES).map(([k, v]) => ({ key: k, name: v })) }, null, 2));
+} else if (cmd === "latest") {
+  latestNotices()
+    .then((r) => console.log(JSON.stringify(r, null, 2)))
+    .catch((e) => { console.error(`Error: ${e.message}`); process.exit(1); });
 } else {
-  console.error("Commands: current, history, compare, fuels");
+  console.error("Commands: current, history, compare, fuels, latest");
+  console.error("  latest                           — OGRA's newest price notification date and PDFs (live)");
   console.error("  current                          — current fuel prices");
   console.error("  history --months 6               — price history");
   console.error("  compare --fuel petrol            — compare one fuel over time");

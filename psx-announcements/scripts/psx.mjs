@@ -15,11 +15,21 @@ function parseArgs(argv) {
   return args;
 }
 
+// PSX occasionally drops a connection outright (seen twice in CI); one retry after a pause clears it.
+async function fetchRetry(url, opts) {
+  try { return await fetch(url, { ...opts, signal: AbortSignal.timeout(20000) }); }
+  catch (e) {
+    if (e.name === "TimeoutError") throw e;
+    await new Promise((r) => setTimeout(r, 2000));
+    return fetch(url, { ...opts, signal: AbortSignal.timeout(20000) });
+  }
+}
+
 // The DPS page embeds a per-deploy token (window.__ps._k) that its AJAX calls send as X-Req-Id.
 let token;
 async function getToken() {
   if (token) return token;
-  const res = await fetch(`${BASE}/announcements/companies`, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(20000) });
+  const res = await fetchRetry(`${BASE}/announcements/companies`, { headers: { "User-Agent": UA } });
   if (!res.ok) throw new Error(`PSX page failed: HTTP ${res.status}`);
   token = (await res.text()).match(/"_k":"([^"]+)"/)?.[1];
   if (!token) throw new Error("PSX request token not found (page layout changed)");
@@ -27,7 +37,7 @@ async function getToken() {
 }
 
 async function post(path, params) {
-  const res = await fetch(`${BASE}${path}`, {
+  const res = await fetchRetry(`${BASE}${path}`, {
     method: "POST",
     headers: {
       "User-Agent": UA,
@@ -35,8 +45,7 @@ async function post(path, params) {
       "X-Requested-With": "XMLHttpRequest",
       "Content-Type": "application/x-www-form-urlencoded",
     },
-    body: new URLSearchParams(params),
-    signal: AbortSignal.timeout(20000),
+    body: new URLSearchParams(params).toString(),
   });
   if (!res.ok) throw new Error(`PSX ${path} failed: HTTP ${res.status}`);
   return res.text();

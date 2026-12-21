@@ -28,6 +28,25 @@ npx --yes skills add mzaeemkhan/pk-skill --skill pakistan-railways -g
 
 Requires Node.js 18+ and npx.
 
+## Updating
+
+Data in this repo changes often (fuel prices, fees, rankings). Each release is listed under [Releases](https://github.com/mzaeemkhan/pk-skill/releases) with what changed.
+
+Claude Code: turn on auto-update once (`/plugin` → Marketplaces → pk-skill → auto-update), or update by hand:
+
+```bash
+claude plugin marketplace update pk-skill
+claude plugin update pk-skill@pk-skill
+```
+
+Then run `/reload-plugins` in an open session, or restart Claude Code.
+
+Other agents: rerun the install command, which replaces the installed skills with the latest version:
+
+```bash
+npx --yes skills add mzaeemkhan/pk-skill --all -g
+```
+
 ## Transport
 
 | Skill | Description | Status |

@@ -3,6 +3,16 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
+## [2.1.2] - 2026-12-21
+
+### Added
+- fuel-prices: `latest` reads OGRA's district/pump-wise price page live and returns the newest notification date per oil company with its PDF, and `bundledPricesStale` when OGRA has published prices newer than the bundled table (OGRA now publishes daily). Prices are not extracted from the PDFs (embedded-font text, district-wise tables).
+- Release workflow: pushing a `vX.Y.Z` tag publishes a GitHub Release with that version's CHANGELOG section.
+- README: Updating section (Claude Code auto-update or `claude plugin update pk-skill@pk-skill`; other agents rerun the install command).
+
+### Fixed
+- psx-announcements: one retry on dropped connections (failed twice in daily CI with "fetch failed").
+
 ## [2.1.1] - 2026-12-15
 
 ### Fixed
@@ -160,6 +170,7 @@ Fixes from an agent-experience audit (7 agents, 14 real requests: 14/14 routed t
 - drap-drugs placeholder (not functional)
 - `.claude-plugin/plugin.json` manifest for `npx skills add` installation
 
+[2.1.2]: https://github.com/mzaeemkhan/pk-skill/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/mzaeemkhan/pk-skill/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/mzaeemkhan/pk-skill/compare/v2.0.8...v2.1.0
 [2.0.8]: https://github.com/mzaeemkhan/pk-skill/compare/v2.0.7...v2.0.8
